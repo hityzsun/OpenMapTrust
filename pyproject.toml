@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openmaptrust"
+version = "1.0.0"
+description = "Maps as Claims: Object-level verification benchmark and spatial linear probing suite for open vector maps against Earth observation imagery."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+  {name = "Yuzhe Sun"},
+  {name = "Zhe Dong"},
+  {name = "Haochen Jiang"},
+  {name = "Yuchen Ma"},
+  {name = "Tianzhu Liu"},
+  {name = "Yanfeng Gu"},
+]
+keywords = [
+  "earth-observation",
+  "open-vector-maps",
+  "openstreetmap",
+  "foundation-models",
+  "remote-sensing",
+  "uncertainty-calibration",
+]
+dependencies = [
+  "numpy>=1.23",
+  "torch>=2.0",
+  "Pillow>=9.4",
+  "shapely>=2.0",
+]
+
+[project.optional-dependencies]
+demo = ["gradio>=4.20", "matplotlib>=3.7"]
+backbones = ["timm>=1.0.9", "safetensors>=0.4"]
+
+[project.scripts]
+openmaptrust-eval = "openmaptrust.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["openmaptrust*"]

@@ -1,0 +1,2049 @@
+{
+  "benchmark": "OpenMapTrust-v1",
+  "usable_claims": 49786,
+  "reviewed_claims": 50000,
+  "usable_scenes": 2576,
+  "countries": 9,
+  "study_regions": 19,
+  "physical_reason_codes": 30,
+  "base_defect_rate_us": 0.0776,
+  "base_defect_rate_probe": 0.17,
+  "extractor_heuristic_us": {
+    "auprc": 0.1062,
+    "lift10": 1.67,
+    "rec10": 16.7,
+    "rec20": 38.3
+  },
+  "extractor_heuristic_probe": {
+    "auprc": 0.1934,
+    "lift10": 1.43,
+    "rec10": 14.3,
+    "rec20": 27.4
+  },
+  "radar_axes": [
+    {
+      "key": "small_roofs_pct",
+      "label": "Small roofs",
+      "domain": "Geometry",
+      "min": 34,
+      "max": 48,
+      "unit": "%",
+      "desc": "U.S. buildings < 50 m² Macro-F1"
+    },
+    {
+      "key": "rigid_offset_pct",
+      "label": "Rigid offset",
+      "domain": "Geometry",
+      "min": 20,
+      "max": 42,
+      "unit": "%",
+      "desc": "8-country rigid translation F1"
+    },
+    {
+      "key": "probe_f1_pct",
+      "label": "8-country F1",
+      "domain": "Transfer",
+      "min": 32,
+      "max": 48,
+      "unit": "%",
+      "desc": "Zero-shot 8-country transfer Macro-F1"
+    },
+    {
+      "key": "canopy_shade_pct",
+      "label": "Canopy shade",
+      "domain": "Transfer",
+      "min": 12,
+      "max": 50,
+      "unit": "%",
+      "desc": "8-country canopy & shadow attribution F1"
+    },
+    {
+      "key": "error_auroc_pct",
+      "label": "Error AUROC",
+      "domain": "Trust",
+      "min": 54,
+      "max": 70,
+      "unit": "%",
+      "desc": "8-country self-error detection AUROC via entropy"
+    },
+    {
+      "key": "calibration_1_minus_ece_pct",
+      "label": "Calibration",
+      "domain": "Trust",
+      "min": 82,
+      "max": 96,
+      "unit": "%",
+      "desc": "8-country calibration reliability (100 × (1 − ECE))"
+    }
+  ],
+  "pooling_ablation_dinov2": {
+    "global": {
+      "feature_blocks": [
+        "global"
+      ],
+      "family_averaged_macro_f1": {
+        "id_test": {
+          "mean": 0.3286489016694929,
+          "sd": 0.002199771113942168
+        },
+        "ood_test": {
+          "mean": 0.23980079277808006,
+          "sd": 0.00785414396200295
+        }
+      },
+      "family_macro_f1_mean": {
+        "id_test": {
+          "OSM_EXISTING": 0.33485931091768195,
+          "MODEL_WITHOUT_OSM": 0.42286335557477056,
+          "ROAD_SEGMENT": 0.24243900116565825,
+          "ROAD_INTERSECTION": 0.31443393901986083
+        },
+        "ood_test": {
+          "OSM_EXISTING": 0.21101260043553513,
+          "MODEL_WITHOUT_OSM": 0.33971803294109304,
+          "ROAD_SEGMENT": 0.19960121786750806,
+          "ROAD_INTERSECTION": 0.208871319868184
+        }
+      }
+    },
+    "target": {
+      "feature_blocks": [
+        "target"
+      ],
+      "family_averaged_macro_f1": {
+        "id_test": {
+          "mean": 0.42733104640856723,
+          "sd": 0.02302729729847367
+        },
+        "ood_test": {
+          "mean": 0.40865123844557005,
+          "sd": 0.017461322039688434
+        }
+      },
+      "family_macro_f1_mean": {
+        "id_test": {
+          "OSM_EXISTING": 0.387858022656064,
+          "MODEL_WITHOUT_OSM": 0.534676311411246,
+          "ROAD_SEGMENT": 0.31440518727253786,
+          "ROAD_INTERSECTION": 0.47238466429442105
+        },
+        "ood_test": {
+          "OSM_EXISTING": 0.4103557232689688,
+          "MODEL_WITHOUT_OSM": 0.49394825697543376,
+          "ROAD_SEGMENT": 0.3408257304024159,
+          "ROAD_INTERSECTION": 0.38947524313546167
+        }
+      }
+    },
+    "target+global": {
+      "feature_blocks": [
+        "target",
+        "global"
+      ],
+      "family_averaged_macro_f1": {
+        "id_test": {
+          "mean": 0.43939615432847146,
+          "sd": 0.020197256864064584
+        },
+        "ood_test": {
+          "mean": 0.4203565673955735,
+          "sd": 0.01764901260295071
+        }
+      },
+      "family_macro_f1_mean": {
+        "id_test": {
+          "OSM_EXISTING": 0.4025324866064767,
+          "MODEL_WITHOUT_OSM": 0.5368849286305022,
+          "ROAD_SEGMENT": 0.30675507667400853,
+          "ROAD_INTERSECTION": 0.5114121254028984
+        },
+        "ood_test": {
+          "OSM_EXISTING": 0.40312050351873335,
+          "MODEL_WITHOUT_OSM": 0.48683581541948073,
+          "ROAD_SEGMENT": 0.38948435298460704,
+          "ROAD_INTERSECTION": 0.40198559765947284
+        }
+      }
+    },
+    "target+ring+global": {
+      "feature_blocks": [
+        "target",
+        "ring",
+        "global"
+      ],
+      "family_averaged_macro_f1": {
+        "id_test": {
+          "mean": 0.48090497530174553,
+          "sd": 0.011447113341371447
+        },
+        "ood_test": {
+          "mean": 0.44144122667688923,
+          "sd": 0.009791365643733384
+        }
+      },
+      "family_macro_f1_mean": {
+        "id_test": {
+          "OSM_EXISTING": 0.3989677876865621,
+          "MODEL_WITHOUT_OSM": 0.581840088245761,
+          "ROAD_SEGMENT": 0.3579761831081978,
+          "ROAD_INTERSECTION": 0.5848358421664612
+        },
+        "ood_test": {
+          "OSM_EXISTING": 0.4198072725782924,
+          "MODEL_WITHOUT_OSM": 0.5144409333713921,
+          "ROAD_SEGMENT": 0.39700769505121924,
+          "ROAD_INTERSECTION": 0.434509005706653
+        }
+      }
+    },
+    "complete": {
+      "feature_blocks": [
+        "target",
+        "ring",
+        "global",
+        "difference"
+      ],
+      "family_averaged_macro_f1": {
+        "id_test": {
+          "mean": 0.46274516718107883,
+          "sd": 0.01449694881205449
+        },
+        "ood_test": {
+          "mean": 0.44318024920387217,
+          "sd": 0.01970517822193556
+        }
+      },
+      "family_macro_f1_mean": {
+        "id_test": {
+          "OSM_EXISTING": 0.3889765118800498,
+          "MODEL_WITHOUT_OSM": 0.5793147272709336,
+          "ROAD_SEGMENT": 0.33336050344634205,
+          "ROAD_INTERSECTION": 0.54932892612699
+        },
+        "ood_test": {
+          "OSM_EXISTING": 0.4143475582958694,
+          "MODEL_WITHOUT_OSM": 0.5365441915054853,
+          "ROAD_SEGMENT": 0.39217035587537685,
+          "ROAD_INTERSECTION": 0.4296588911387571
+        }
+      }
+    }
+  },
+  "models": [
+    {
+      "id": "satlas_aerial_swinb_si",
+      "name": "SatlasPretrain",
+      "paradigm": "G4",
+      "paradigm_name": "Dense Map & Mask Sup.",
+      "backbone": "Swin-B",
+      "stride": 16,
+      "params": "88M",
+      "historical": false,
+      "pareto": true,
+      "us_f1": 0.4977,
+      "us_sd": 0.0081,
+      "probe_f1": 0.3803,
+      "probe_sd": 0.0094,
+      "transfer_delta": -0.1175,
+      "us_ece_raw": 0.054,
+      "us_ece_cal": 0.0546,
+      "probe_ece_raw": 0.1485,
+      "probe_ece_cal": 0.1522,
+      "uav_010_f1": 0.2356,
+      "uav_015_f1": 0.2587,
+      "nat_050_f1": 0.4063,
+      "mech7_probe_f1": 0.3803,
+      "cause_ground_probe": 59.6,
+      "err_auroc_probe": 0.5835,
+      "amb_auroc_sup": 0.6737,
+      "triage_auprc_us": 0.3589,
+      "triage_auprc_probe": 0.333,
+      "lift10_us": 4.71,
+      "lift10_probe": 2.4,
+      "rec10_us": 47.1,
+      "rec10_probe": 24.0,
+      "sel50_decidable_us": 88.7,
+      "sel50_decidable_probe": 61.5,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0874,
+          "lift": 8.76
+        },
+        "2": {
+          "recall": 0.1474,
+          "lift": 7.386
+        },
+        "5": {
+          "recall": 0.3051,
+          "lift": 6.09
+        },
+        "10": {
+          "recall": 0.4713,
+          "lift": 4.714
+        },
+        "15": {
+          "recall": 0.5604,
+          "lift": 3.734
+        },
+        "20": {
+          "recall": 0.6255,
+          "lift": 3.128
+        },
+        "30": {
+          "recall": 0.7172,
+          "lift": 2.391
+        },
+        "40": {
+          "recall": 0.7943,
+          "lift": 1.986
+        },
+        "50": {
+          "recall": 0.8458,
+          "lift": 1.691
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0327,
+          "lift": 3.268
+        },
+        "2": {
+          "recall": 0.0644,
+          "lift": 3.218
+        },
+        "5": {
+          "recall": 0.1334,
+          "lift": 2.666
+        },
+        "10": {
+          "recall": 0.2396,
+          "lift": 2.397
+        },
+        "15": {
+          "recall": 0.3246,
+          "lift": 2.164
+        },
+        "20": {
+          "recall": 0.4003,
+          "lift": 2.001
+        },
+        "30": {
+          "recall": 0.5287,
+          "lift": 1.762
+        },
+        "40": {
+          "recall": 0.6397,
+          "lift": 1.599
+        },
+        "50": {
+          "recall": 0.7394,
+          "lift": 1.479
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 42.23,
+        "rigid_offset_pct": 39.54,
+        "probe_f1_pct": 38.03,
+        "canopy_shade_pct": 35.62,
+        "error_auroc_pct": 58.35,
+        "calibration_1_minus_ece_pct": 84.78
+      }
+    },
+    {
+      "id": "sam3",
+      "name": "SAM 3",
+      "paradigm": "G4",
+      "paradigm_name": "Dense Map & Mask Sup.",
+      "backbone": "ViT-32L/14",
+      "stride": 14,
+      "params": "450M",
+      "historical": false,
+      "pareto": true,
+      "us_f1": 0.4781,
+      "us_sd": 0.0085,
+      "probe_f1": 0.3987,
+      "probe_sd": 0.0207,
+      "transfer_delta": -0.0794,
+      "us_ece_raw": 0.0563,
+      "us_ece_cal": 0.045,
+      "probe_ece_raw": 0.1247,
+      "probe_ece_cal": 0.1187,
+      "uav_010_f1": 0.307,
+      "uav_015_f1": 0.2965,
+      "nat_050_f1": 0.3985,
+      "mech7_probe_f1": 0.3852,
+      "cause_ground_probe": 55.4,
+      "err_auroc_probe": 0.6026,
+      "amb_auroc_sup": 0.6827,
+      "triage_auprc_us": 0.3398,
+      "triage_auprc_probe": 0.3756,
+      "lift10_us": 4.47,
+      "lift10_probe": 2.67,
+      "rec10_us": 44.7,
+      "rec10_probe": 26.7,
+      "sel50_decidable_us": 89.8,
+      "sel50_decidable_probe": 63.9,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0788,
+          "lift": 7.901
+        },
+        "2": {
+          "recall": 0.1577,
+          "lift": 7.901
+        },
+        "5": {
+          "recall": 0.2922,
+          "lift": 5.834
+        },
+        "10": {
+          "recall": 0.4473,
+          "lift": 4.474
+        },
+        "15": {
+          "recall": 0.5441,
+          "lift": 3.626
+        },
+        "20": {
+          "recall": 0.6247,
+          "lift": 3.124
+        },
+        "30": {
+          "recall": 0.7224,
+          "lift": 2.408
+        },
+        "40": {
+          "recall": 0.7832,
+          "lift": 1.958
+        },
+        "50": {
+          "recall": 0.8312,
+          "lift": 1.662
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0434,
+          "lift": 4.337
+        },
+        "2": {
+          "recall": 0.0781,
+          "lift": 3.901
+        },
+        "5": {
+          "recall": 0.1589,
+          "lift": 3.177
+        },
+        "10": {
+          "recall": 0.2671,
+          "lift": 2.672
+        },
+        "15": {
+          "recall": 0.353,
+          "lift": 2.353
+        },
+        "20": {
+          "recall": 0.4273,
+          "lift": 2.136
+        },
+        "30": {
+          "recall": 0.5488,
+          "lift": 1.829
+        },
+        "40": {
+          "recall": 0.6459,
+          "lift": 1.615
+        },
+        "50": {
+          "recall": 0.7372,
+          "lift": 1.475
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 40.57,
+        "rigid_offset_pct": 41.76,
+        "probe_f1_pct": 39.87,
+        "canopy_shade_pct": 38.2,
+        "error_auroc_pct": 60.26,
+        "calibration_1_minus_ece_pct": 88.13
+      }
+    },
+    {
+      "id": "dinov3_web",
+      "name": "DINOv3-Web",
+      "paradigm": "G3",
+      "paradigm_name": "Open-World Multi-Scale SSL",
+      "backbone": "ViT-L/16",
+      "stride": 16,
+      "params": "304M",
+      "historical": false,
+      "pareto": true,
+      "us_f1": 0.4744,
+      "us_sd": 0.0065,
+      "probe_f1": 0.4638,
+      "probe_sd": 0.0062,
+      "transfer_delta": -0.0106,
+      "us_ece_raw": 0.0603,
+      "us_ece_cal": 0.0584,
+      "probe_ece_raw": 0.0806,
+      "probe_ece_cal": 0.088,
+      "uav_010_f1": 0.3321,
+      "uav_015_f1": 0.3539,
+      "nat_050_f1": 0.469,
+      "mech7_probe_f1": 0.3905,
+      "cause_ground_probe": 59.3,
+      "err_auroc_probe": 0.6739,
+      "amb_auroc_sup": 0.6712,
+      "triage_auprc_us": 0.3663,
+      "triage_auprc_probe": 0.4096,
+      "lift10_us": 4.27,
+      "lift10_probe": 2.87,
+      "rec10_us": 42.7,
+      "rec10_probe": 28.7,
+      "sel50_decidable_us": 91.4,
+      "sel50_decidable_probe": 84.0,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0917,
+          "lift": 9.189
+        },
+        "2": {
+          "recall": 0.1688,
+          "lift": 8.459
+        },
+        "5": {
+          "recall": 0.3025,
+          "lift": 6.039
+        },
+        "10": {
+          "recall": 0.4267,
+          "lift": 4.268
+        },
+        "15": {
+          "recall": 0.5398,
+          "lift": 3.597
+        },
+        "20": {
+          "recall": 0.6204,
+          "lift": 3.103
+        },
+        "30": {
+          "recall": 0.7164,
+          "lift": 2.388
+        },
+        "40": {
+          "recall": 0.7926,
+          "lift": 1.982
+        },
+        "50": {
+          "recall": 0.868,
+          "lift": 1.736
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0436,
+          "lift": 4.357
+        },
+        "2": {
+          "recall": 0.0848,
+          "lift": 4.238
+        },
+        "5": {
+          "recall": 0.1821,
+          "lift": 3.64
+        },
+        "10": {
+          "recall": 0.287,
+          "lift": 2.87
+        },
+        "15": {
+          "recall": 0.373,
+          "lift": 2.486
+        },
+        "20": {
+          "recall": 0.4528,
+          "lift": 2.264
+        },
+        "30": {
+          "recall": 0.5769,
+          "lift": 1.923
+        },
+        "40": {
+          "recall": 0.6774,
+          "lift": 1.694
+        },
+        "50": {
+          "recall": 0.7596,
+          "lift": 1.519
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 43.45,
+        "rigid_offset_pct": 29.57,
+        "probe_f1_pct": 46.38,
+        "canopy_shade_pct": 46.21,
+        "error_auroc_pct": 67.39,
+        "calibration_1_minus_ece_pct": 91.2
+      }
+    },
+    {
+      "id": "dinov2_vitl14",
+      "name": "DINOv2",
+      "paradigm": "G3",
+      "paradigm_name": "Open-World Multi-Scale SSL",
+      "backbone": "ViT-L/14",
+      "stride": 14,
+      "params": "304M",
+      "historical": false,
+      "pareto": false,
+      "us_f1": 0.4627,
+      "us_sd": 0.0145,
+      "probe_f1": 0.4432,
+      "probe_sd": 0.0197,
+      "transfer_delta": -0.0196,
+      "us_ece_raw": 0.0624,
+      "us_ece_cal": 0.0516,
+      "probe_ece_raw": 0.0752,
+      "probe_ece_cal": 0.0621,
+      "uav_010_f1": 0.3495,
+      "uav_015_f1": 0.3263,
+      "nat_050_f1": 0.4418,
+      "mech7_probe_f1": 0.347,
+      "cause_ground_probe": 53.9,
+      "err_auroc_probe": 0.6358,
+      "amb_auroc_sup": 0.6571,
+      "triage_auprc_us": 0.3097,
+      "triage_auprc_probe": 0.4004,
+      "lift10_us": 4.28,
+      "lift10_probe": 2.85,
+      "rec10_us": 42.8,
+      "rec10_probe": 28.5,
+      "sel50_decidable_us": 85.4,
+      "sel50_decidable_probe": 74.0,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0746,
+          "lift": 7.471
+        },
+        "2": {
+          "recall": 0.1405,
+          "lift": 7.042
+        },
+        "5": {
+          "recall": 0.2785,
+          "lift": 5.56
+        },
+        "10": {
+          "recall": 0.4276,
+          "lift": 4.277
+        },
+        "15": {
+          "recall": 0.5219,
+          "lift": 3.477
+        },
+        "20": {
+          "recall": 0.5921,
+          "lift": 2.961
+        },
+        "30": {
+          "recall": 0.6941,
+          "lift": 2.314
+        },
+        "40": {
+          "recall": 0.7738,
+          "lift": 1.935
+        },
+        "50": {
+          "recall": 0.8355,
+          "lift": 1.671
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0442,
+          "lift": 4.416
+        },
+        "2": {
+          "recall": 0.0862,
+          "lift": 4.307
+        },
+        "5": {
+          "recall": 0.1795,
+          "lift": 3.588
+        },
+        "10": {
+          "recall": 0.2852,
+          "lift": 2.853
+        },
+        "15": {
+          "recall": 0.3662,
+          "lift": 2.441
+        },
+        "20": {
+          "recall": 0.4362,
+          "lift": 2.18
+        },
+        "30": {
+          "recall": 0.5523,
+          "lift": 1.841
+        },
+        "40": {
+          "recall": 0.6488,
+          "lift": 1.622
+        },
+        "50": {
+          "recall": 0.7323,
+          "lift": 1.465
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 41.19,
+        "rigid_offset_pct": 20.44,
+        "probe_f1_pct": 44.32,
+        "canopy_shade_pct": 40.03,
+        "error_auroc_pct": 63.58,
+        "calibration_1_minus_ece_pct": 93.79
+      }
+    },
+    {
+      "id": "dinov3_sat_satnorm",
+      "name": "DINOv3-SAT",
+      "paradigm": "G2",
+      "paradigm_name": "Orbital EO Discriminative SSL",
+      "backbone": "ViT-L/16",
+      "stride": 16,
+      "params": "304M",
+      "historical": false,
+      "pareto": true,
+      "us_f1": 0.4755,
+      "us_sd": 0.0038,
+      "probe_f1": 0.4191,
+      "probe_sd": 0.0182,
+      "transfer_delta": -0.0564,
+      "us_ece_raw": 0.0662,
+      "us_ece_cal": 0.0559,
+      "probe_ece_raw": 0.1001,
+      "probe_ece_cal": 0.0868,
+      "uav_010_f1": 0.2649,
+      "uav_015_f1": 0.2866,
+      "nat_050_f1": 0.4392,
+      "mech7_probe_f1": 0.3806,
+      "cause_ground_probe": 56.8,
+      "err_auroc_probe": 0.646,
+      "amb_auroc_sup": 0.6611,
+      "triage_auprc_us": 0.3309,
+      "triage_auprc_probe": 0.4381,
+      "lift10_us": 4.26,
+      "lift10_probe": 2.93,
+      "rec10_us": 42.6,
+      "rec10_probe": 29.3,
+      "sel50_decidable_us": 86.3,
+      "sel50_decidable_probe": 72.8,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0814,
+          "lift": 8.158
+        },
+        "2": {
+          "recall": 0.15,
+          "lift": 7.514
+        },
+        "5": {
+          "recall": 0.2853,
+          "lift": 5.697
+        },
+        "10": {
+          "recall": 0.4259,
+          "lift": 4.26
+        },
+        "15": {
+          "recall": 0.509,
+          "lift": 3.392
+        },
+        "20": {
+          "recall": 0.5801,
+          "lift": 2.901
+        },
+        "30": {
+          "recall": 0.7078,
+          "lift": 2.36
+        },
+        "40": {
+          "recall": 0.7892,
+          "lift": 1.973
+        },
+        "50": {
+          "recall": 0.8449,
+          "lift": 1.689
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.048,
+          "lift": 4.792
+        },
+        "2": {
+          "recall": 0.0854,
+          "lift": 4.268
+        },
+        "5": {
+          "recall": 0.174,
+          "lift": 3.478
+        },
+        "10": {
+          "recall": 0.2931,
+          "lift": 2.932
+        },
+        "15": {
+          "recall": 0.3914,
+          "lift": 2.609
+        },
+        "20": {
+          "recall": 0.477,
+          "lift": 2.385
+        },
+        "30": {
+          "recall": 0.6197,
+          "lift": 2.066
+        },
+        "40": {
+          "recall": 0.7372,
+          "lift": 1.843
+        },
+        "50": {
+          "recall": 0.8284,
+          "lift": 1.657
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 42.19,
+        "rigid_offset_pct": 34.0,
+        "probe_f1_pct": 41.91,
+        "canopy_shade_pct": 39.89,
+        "error_auroc_pct": 64.6,
+        "calibration_1_minus_ece_pct": 91.32
+      }
+    },
+    {
+      "id": "skysense_hr",
+      "name": "SkySense-HR",
+      "paradigm": "G2",
+      "paradigm_name": "Orbital EO Discriminative SSL",
+      "backbone": "Swin-v2-H",
+      "stride": 32,
+      "params": "654M",
+      "historical": false,
+      "pareto": false,
+      "us_f1": 0.4431,
+      "us_sd": 0.0054,
+      "probe_f1": 0.3463,
+      "probe_sd": 0.008,
+      "transfer_delta": -0.0967,
+      "us_ece_raw": 0.0819,
+      "us_ece_cal": 0.0614,
+      "probe_ece_raw": 0.2242,
+      "probe_ece_cal": 0.1752,
+      "uav_010_f1": 0.243,
+      "uav_015_f1": 0.304,
+      "nat_050_f1": 0.3529,
+      "mech7_probe_f1": 0.2531,
+      "cause_ground_probe": 40.2,
+      "err_auroc_probe": 0.5909,
+      "amb_auroc_sup": 0.5718,
+      "triage_auprc_us": 0.2412,
+      "triage_auprc_probe": 0.296,
+      "lift10_us": 3.51,
+      "lift10_probe": 2.13,
+      "rec10_us": 35.0,
+      "rec10_probe": 21.2,
+      "sel50_decidable_us": 88.5,
+      "sel50_decidable_probe": 67.6,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0574,
+          "lift": 5.754
+        },
+        "2": {
+          "recall": 0.0934,
+          "lift": 4.68
+        },
+        "5": {
+          "recall": 0.2245,
+          "lift": 4.482
+        },
+        "10": {
+          "recall": 0.3505,
+          "lift": 3.505
+        },
+        "15": {
+          "recall": 0.4653,
+          "lift": 3.101
+        },
+        "20": {
+          "recall": 0.5338,
+          "lift": 2.67
+        },
+        "30": {
+          "recall": 0.6641,
+          "lift": 2.214
+        },
+        "40": {
+          "recall": 0.7446,
+          "lift": 1.862
+        },
+        "50": {
+          "recall": 0.8192,
+          "lift": 1.638
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0291,
+          "lift": 2.911
+        },
+        "2": {
+          "recall": 0.0505,
+          "lift": 2.525
+        },
+        "5": {
+          "recall": 0.1151,
+          "lift": 2.301
+        },
+        "10": {
+          "recall": 0.2124,
+          "lift": 2.125
+        },
+        "15": {
+          "recall": 0.2929,
+          "lift": 1.953
+        },
+        "20": {
+          "recall": 0.3676,
+          "lift": 1.838
+        },
+        "30": {
+          "recall": 0.5048,
+          "lift": 1.682
+        },
+        "40": {
+          "recall": 0.6124,
+          "lift": 1.531
+        },
+        "50": {
+          "recall": 0.7091,
+          "lift": 1.418
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 38.6,
+        "rigid_offset_pct": 14.09,
+        "probe_f1_pct": 34.63,
+        "canopy_shade_pct": 24.29,
+        "error_auroc_pct": 59.09,
+        "calibration_1_minus_ece_pct": 82.48
+      }
+    },
+    {
+      "id": "clay_v15",
+      "name": "Clay v1.5",
+      "paradigm": "G1",
+      "paradigm_name": "Masked & Physics EO",
+      "backbone": "ViT-L/8",
+      "stride": 8,
+      "params": "311M",
+      "historical": false,
+      "pareto": false,
+      "us_f1": 0.4762,
+      "us_sd": 0.0128,
+      "probe_f1": 0.359,
+      "probe_sd": 0.001,
+      "transfer_delta": -0.1172,
+      "us_ece_raw": 0.0484,
+      "us_ece_cal": 0.0488,
+      "probe_ece_raw": 0.1099,
+      "probe_ece_cal": 0.1001,
+      "uav_010_f1": 0.2546,
+      "uav_015_f1": 0.2546,
+      "nat_050_f1": 0.3598,
+      "mech7_probe_f1": 0.2634,
+      "cause_ground_probe": 41.9,
+      "err_auroc_probe": 0.567,
+      "amb_auroc_sup": 0.6222,
+      "triage_auprc_us": 0.3327,
+      "triage_auprc_probe": 0.3235,
+      "lift10_us": 4.47,
+      "lift10_probe": 2.25,
+      "rec10_us": 44.6,
+      "rec10_probe": 22.5,
+      "sel50_decidable_us": 87.7,
+      "sel50_decidable_probe": 57.1,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0737,
+          "lift": 7.386
+        },
+        "2": {
+          "recall": 0.1328,
+          "lift": 6.656
+        },
+        "5": {
+          "recall": 0.2845,
+          "lift": 5.68
+        },
+        "10": {
+          "recall": 0.4464,
+          "lift": 4.465
+        },
+        "15": {
+          "recall": 0.5647,
+          "lift": 3.763
+        },
+        "20": {
+          "recall": 0.6384,
+          "lift": 3.193
+        },
+        "30": {
+          "recall": 0.7498,
+          "lift": 2.5
+        },
+        "40": {
+          "recall": 0.8149,
+          "lift": 2.038
+        },
+        "50": {
+          "recall": 0.8655,
+          "lift": 1.731
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0319,
+          "lift": 3.188
+        },
+        "2": {
+          "recall": 0.0555,
+          "lift": 2.773
+        },
+        "5": {
+          "recall": 0.1235,
+          "lift": 2.468
+        },
+        "10": {
+          "recall": 0.2247,
+          "lift": 2.248
+        },
+        "15": {
+          "recall": 0.3123,
+          "lift": 2.082
+        },
+        "20": {
+          "recall": 0.396,
+          "lift": 1.979
+        },
+        "30": {
+          "recall": 0.5367,
+          "lift": 1.789
+        },
+        "40": {
+          "recall": 0.6558,
+          "lift": 1.64
+        },
+        "50": {
+          "recall": 0.7491,
+          "lift": 1.498
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 46.48,
+        "rigid_offset_pct": 25.5,
+        "probe_f1_pct": 35.9,
+        "canopy_shade_pct": 18.46,
+        "error_auroc_pct": 56.7,
+        "calibration_1_minus_ece_pct": 89.99
+      }
+    },
+    {
+      "id": "terramind_v1",
+      "name": "TerraMind 1.0",
+      "paradigm": "G1",
+      "paradigm_name": "Masked & Physics EO",
+      "backbone": "ViT-B/16",
+      "stride": 16,
+      "params": "86M",
+      "historical": false,
+      "pareto": false,
+      "us_f1": 0.4541,
+      "us_sd": 0.0129,
+      "probe_f1": 0.3375,
+      "probe_sd": 0.0073,
+      "transfer_delta": -0.1166,
+      "us_ece_raw": 0.0753,
+      "us_ece_cal": 0.061,
+      "probe_ece_raw": 0.167,
+      "probe_ece_cal": 0.1392,
+      "uav_010_f1": 0.2226,
+      "uav_015_f1": 0.2416,
+      "nat_050_f1": 0.3538,
+      "mech7_probe_f1": 0.2172,
+      "cause_ground_probe": 36.9,
+      "err_auroc_probe": 0.6263,
+      "amb_auroc_sup": 0.6327,
+      "triage_auprc_us": 0.2509,
+      "triage_auprc_probe": 0.2514,
+      "lift10_us": 3.51,
+      "lift10_probe": 1.67,
+      "rec10_us": 35.0,
+      "rec10_probe": 16.7,
+      "sel50_decidable_us": 80.5,
+      "sel50_decidable_probe": 53.0,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0566,
+          "lift": 5.668
+        },
+        "2": {
+          "recall": 0.1011,
+          "lift": 5.067
+        },
+        "5": {
+          "recall": 0.2031,
+          "lift": 4.054
+        },
+        "10": {
+          "recall": 0.3505,
+          "lift": 3.505
+        },
+        "15": {
+          "recall": 0.4807,
+          "lift": 3.203
+        },
+        "20": {
+          "recall": 0.5621,
+          "lift": 2.811
+        },
+        "30": {
+          "recall": 0.6889,
+          "lift": 2.297
+        },
+        "40": {
+          "recall": 0.7584,
+          "lift": 1.896
+        },
+        "50": {
+          "recall": 0.8269,
+          "lift": 1.653
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0222,
+          "lift": 2.218
+        },
+        "2": {
+          "recall": 0.0414,
+          "lift": 2.069
+        },
+        "5": {
+          "recall": 0.0892,
+          "lift": 1.782
+        },
+        "10": {
+          "recall": 0.1671,
+          "lift": 1.671
+        },
+        "15": {
+          "recall": 0.2386,
+          "lift": 1.591
+        },
+        "20": {
+          "recall": 0.3092,
+          "lift": 1.545
+        },
+        "30": {
+          "recall": 0.4342,
+          "lift": 1.447
+        },
+        "40": {
+          "recall": 0.5464,
+          "lift": 1.366
+        },
+        "50": {
+          "recall": 0.6609,
+          "lift": 1.322
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 38.76,
+        "rigid_offset_pct": 26.7,
+        "probe_f1_pct": 33.75,
+        "canopy_shade_pct": 10.16,
+        "error_auroc_pct": 62.63,
+        "calibration_1_minus_ece_pct": 86.08
+      }
+    },
+    {
+      "id": "scalemae_vitl16",
+      "name": "Scale-MAE",
+      "paradigm": "G1",
+      "paradigm_name": "Masked & Physics EO",
+      "backbone": "ViT-L/16",
+      "stride": 16,
+      "params": "304M",
+      "historical": false,
+      "pareto": false,
+      "us_f1": 0.4475,
+      "us_sd": 0.0055,
+      "probe_f1": 0.3609,
+      "probe_sd": 0.0021,
+      "transfer_delta": -0.0867,
+      "us_ece_raw": 0.0752,
+      "us_ece_cal": 0.0523,
+      "probe_ece_raw": 0.1275,
+      "probe_ece_cal": 0.118,
+      "uav_010_f1": 0.2935,
+      "uav_015_f1": 0.267,
+      "nat_050_f1": 0.3577,
+      "mech7_probe_f1": 0.3447,
+      "cause_ground_probe": 52.2,
+      "err_auroc_probe": 0.5613,
+      "amb_auroc_sup": 0.6077,
+      "triage_auprc_us": 0.2496,
+      "triage_auprc_probe": 0.2641,
+      "lift10_us": 3.68,
+      "lift10_probe": 1.75,
+      "rec10_us": 36.8,
+      "rec10_probe": 17.5,
+      "sel50_decidable_us": 88.0,
+      "sel50_decidable_probe": 56.8,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0583,
+          "lift": 5.84
+        },
+        "2": {
+          "recall": 0.1071,
+          "lift": 5.367
+        },
+        "5": {
+          "recall": 0.2194,
+          "lift": 4.379
+        },
+        "10": {
+          "recall": 0.3676,
+          "lift": 3.677
+        },
+        "15": {
+          "recall": 0.4953,
+          "lift": 3.3
+        },
+        "20": {
+          "recall": 0.575,
+          "lift": 2.875
+        },
+        "30": {
+          "recall": 0.6967,
+          "lift": 2.323
+        },
+        "40": {
+          "recall": 0.7858,
+          "lift": 1.965
+        },
+        "50": {
+          "recall": 0.8475,
+          "lift": 1.695
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0178,
+          "lift": 1.782
+        },
+        "2": {
+          "recall": 0.0357,
+          "lift": 1.782
+        },
+        "5": {
+          "recall": 0.0894,
+          "lift": 1.786
+        },
+        "10": {
+          "recall": 0.1752,
+          "lift": 1.752
+        },
+        "15": {
+          "recall": 0.2533,
+          "lift": 1.688
+        },
+        "20": {
+          "recall": 0.3308,
+          "lift": 1.653
+        },
+        "30": {
+          "recall": 0.4744,
+          "lift": 1.581
+        },
+        "40": {
+          "recall": 0.5991,
+          "lift": 1.498
+        },
+        "50": {
+          "recall": 0.7144,
+          "lift": 1.429
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 41.57,
+        "rigid_offset_pct": 33.09,
+        "probe_f1_pct": 36.09,
+        "canopy_shade_pct": 36.94,
+        "error_auroc_pct": 56.13,
+        "calibration_1_minus_ece_pct": 88.2
+      }
+    },
+    {
+      "id": "dofa",
+      "name": "DOFA",
+      "paradigm": "G1",
+      "paradigm_name": "Masked & Physics EO",
+      "backbone": "ViT-L/16",
+      "stride": 16,
+      "params": "304M",
+      "historical": false,
+      "pareto": false,
+      "us_f1": 0.4211,
+      "us_sd": 0.008,
+      "probe_f1": 0.3613,
+      "probe_sd": 0.0055,
+      "transfer_delta": -0.0598,
+      "us_ece_raw": 0.0686,
+      "us_ece_cal": 0.0534,
+      "probe_ece_raw": 0.0935,
+      "probe_ece_cal": 0.0705,
+      "uav_010_f1": 0.2811,
+      "uav_015_f1": 0.2959,
+      "nat_050_f1": 0.3738,
+      "mech7_probe_f1": 0.2288,
+      "cause_ground_probe": 37.3,
+      "err_auroc_probe": 0.5878,
+      "amb_auroc_sup": 0.5942,
+      "triage_auprc_us": 0.2091,
+      "triage_auprc_probe": 0.2692,
+      "lift10_us": 3.2,
+      "lift10_probe": 1.9,
+      "rec10_us": 32.0,
+      "rec10_probe": 19.0,
+      "sel50_decidable_us": 82.2,
+      "sel50_decidable_probe": 67.9,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0428,
+          "lift": 4.294
+        },
+        "2": {
+          "recall": 0.0848,
+          "lift": 4.251
+        },
+        "5": {
+          "recall": 0.1799,
+          "lift": 3.593
+        },
+        "10": {
+          "recall": 0.3196,
+          "lift": 3.197
+        },
+        "15": {
+          "recall": 0.4019,
+          "lift": 2.678
+        },
+        "20": {
+          "recall": 0.4979,
+          "lift": 2.49
+        },
+        "30": {
+          "recall": 0.6272,
+          "lift": 2.091
+        },
+        "40": {
+          "recall": 0.7284,
+          "lift": 1.821
+        },
+        "50": {
+          "recall": 0.8021,
+          "lift": 1.604
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0238,
+          "lift": 2.376
+        },
+        "2": {
+          "recall": 0.0454,
+          "lift": 2.268
+        },
+        "5": {
+          "recall": 0.1036,
+          "lift": 2.071
+        },
+        "10": {
+          "recall": 0.1897,
+          "lift": 1.897
+        },
+        "15": {
+          "recall": 0.2658,
+          "lift": 1.772
+        },
+        "20": {
+          "recall": 0.3385,
+          "lift": 1.692
+        },
+        "30": {
+          "recall": 0.4618,
+          "lift": 1.539
+        },
+        "40": {
+          "recall": 0.5761,
+          "lift": 1.44
+        },
+        "50": {
+          "recall": 0.6793,
+          "lift": 1.359
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 40.15,
+        "rigid_offset_pct": 16.35,
+        "probe_f1_pct": 36.13,
+        "canopy_shade_pct": 25.9,
+        "error_auroc_pct": 58.78,
+        "calibration_1_minus_ece_pct": 92.95
+      }
+    },
+    {
+      "id": "copernicus_fm",
+      "name": "Copernicus-FM",
+      "paradigm": "G1",
+      "paradigm_name": "Masked & Physics EO",
+      "backbone": "ViT-L/16",
+      "stride": 16,
+      "params": "304M",
+      "historical": false,
+      "pareto": false,
+      "us_f1": 0.4193,
+      "us_sd": 0.0113,
+      "probe_f1": 0.3583,
+      "probe_sd": 0.0019,
+      "transfer_delta": -0.061,
+      "us_ece_raw": 0.0796,
+      "us_ece_cal": 0.0542,
+      "probe_ece_raw": 0.1009,
+      "probe_ece_cal": 0.0881,
+      "uav_010_f1": 0.2738,
+      "uav_015_f1": 0.2587,
+      "nat_050_f1": 0.3749,
+      "mech7_probe_f1": 0.2424,
+      "cause_ground_probe": 36.8,
+      "err_auroc_probe": 0.5916,
+      "amb_auroc_sup": 0.6089,
+      "triage_auprc_us": 0.244,
+      "triage_auprc_probe": 0.2966,
+      "lift10_us": 3.57,
+      "lift10_probe": 2.08,
+      "rec10_us": 35.7,
+      "rec10_probe": 20.8,
+      "sel50_decidable_us": 83.4,
+      "sel50_decidable_probe": 70.0,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0557,
+          "lift": 5.582
+        },
+        "2": {
+          "recall": 0.1028,
+          "lift": 5.153
+        },
+        "5": {
+          "recall": 0.2142,
+          "lift": 4.277
+        },
+        "10": {
+          "recall": 0.3573,
+          "lift": 3.574
+        },
+        "15": {
+          "recall": 0.4704,
+          "lift": 3.135
+        },
+        "20": {
+          "recall": 0.5441,
+          "lift": 2.721
+        },
+        "30": {
+          "recall": 0.665,
+          "lift": 2.217
+        },
+        "40": {
+          "recall": 0.7498,
+          "lift": 1.875
+        },
+        "50": {
+          "recall": 0.8295,
+          "lift": 1.659
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0232,
+          "lift": 2.317
+        },
+        "2": {
+          "recall": 0.0454,
+          "lift": 2.268
+        },
+        "5": {
+          "recall": 0.1068,
+          "lift": 2.135
+        },
+        "10": {
+          "recall": 0.2081,
+          "lift": 2.081
+        },
+        "15": {
+          "recall": 0.3008,
+          "lift": 2.005
+        },
+        "20": {
+          "recall": 0.3801,
+          "lift": 1.9
+        },
+        "30": {
+          "recall": 0.521,
+          "lift": 1.737
+        },
+        "40": {
+          "recall": 0.6377,
+          "lift": 1.594
+        },
+        "50": {
+          "recall": 0.7356,
+          "lift": 1.471
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 39.34,
+        "rigid_offset_pct": 23.68,
+        "probe_f1_pct": 35.83,
+        "canopy_shade_pct": 24.07,
+        "error_auroc_pct": 59.16,
+        "calibration_1_minus_ece_pct": 91.19
+      }
+    },
+    {
+      "id": "siglip2",
+      "name": "SigLIP 2",
+      "paradigm": "G5",
+      "paradigm_name": "Vision-Language Contrastive",
+      "backbone": "ViT-L/16",
+      "stride": 16,
+      "params": "303M",
+      "historical": false,
+      "pareto": false,
+      "us_f1": 0.4419,
+      "us_sd": 0.007,
+      "probe_f1": 0.4273,
+      "probe_sd": 0.0177,
+      "transfer_delta": -0.0146,
+      "us_ece_raw": 0.0549,
+      "us_ece_cal": 0.0569,
+      "probe_ece_raw": 0.0674,
+      "probe_ece_cal": 0.0581,
+      "uav_010_f1": 0.3254,
+      "uav_015_f1": 0.3103,
+      "nat_050_f1": 0.4259,
+      "mech7_probe_f1": 0.3468,
+      "cause_ground_probe": 53.3,
+      "err_auroc_probe": 0.648,
+      "amb_auroc_sup": 0.6598,
+      "triage_auprc_us": 0.3123,
+      "triage_auprc_probe": 0.4069,
+      "lift10_us": 4.31,
+      "lift10_probe": 2.89,
+      "rec10_us": 43.1,
+      "rec10_probe": 28.9,
+      "sel50_decidable_us": 88.3,
+      "sel50_decidable_probe": 79.2,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0823,
+          "lift": 8.244
+        },
+        "2": {
+          "recall": 0.1397,
+          "lift": 6.999
+        },
+        "5": {
+          "recall": 0.2785,
+          "lift": 5.56
+        },
+        "10": {
+          "recall": 0.431,
+          "lift": 4.311
+        },
+        "15": {
+          "recall": 0.5253,
+          "lift": 3.5
+        },
+        "20": {
+          "recall": 0.587,
+          "lift": 2.935
+        },
+        "30": {
+          "recall": 0.6881,
+          "lift": 2.294
+        },
+        "40": {
+          "recall": 0.7763,
+          "lift": 1.941
+        },
+        "50": {
+          "recall": 0.8372,
+          "lift": 1.674
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0422,
+          "lift": 4.218
+        },
+        "2": {
+          "recall": 0.0775,
+          "lift": 3.872
+        },
+        "5": {
+          "recall": 0.1734,
+          "lift": 3.466
+        },
+        "10": {
+          "recall": 0.2891,
+          "lift": 2.892
+        },
+        "15": {
+          "recall": 0.3813,
+          "lift": 2.542
+        },
+        "20": {
+          "recall": 0.454,
+          "lift": 2.27
+        },
+        "30": {
+          "recall": 0.5815,
+          "lift": 1.938
+        },
+        "40": {
+          "recall": 0.6922,
+          "lift": 1.731
+        },
+        "50": {
+          "recall": 0.7856,
+          "lift": 1.571
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 38.26,
+        "rigid_offset_pct": 27.08,
+        "probe_f1_pct": 42.73,
+        "canopy_shade_pct": 38.93,
+        "error_auroc_pct": 64.8,
+        "calibration_1_minus_ece_pct": 94.19
+      }
+    },
+    {
+      "id": "remoteclip",
+      "name": "RemoteCLIP",
+      "paradigm": "G5",
+      "paradigm_name": "Vision-Language Contrastive",
+      "backbone": "ViT-L/14",
+      "stride": 14,
+      "params": "304M",
+      "historical": false,
+      "pareto": false,
+      "us_f1": 0.418,
+      "us_sd": 0.0055,
+      "probe_f1": 0.4081,
+      "probe_sd": 0.0183,
+      "transfer_delta": -0.0099,
+      "us_ece_raw": 0.0721,
+      "us_ece_cal": 0.0513,
+      "probe_ece_raw": 0.0667,
+      "probe_ece_cal": 0.0504,
+      "uav_010_f1": 0.2789,
+      "uav_015_f1": 0.292,
+      "nat_050_f1": 0.4298,
+      "mech7_probe_f1": 0.2973,
+      "cause_ground_probe": 44.9,
+      "err_auroc_probe": 0.6143,
+      "amb_auroc_sup": 0.6325,
+      "triage_auprc_us": 0.2072,
+      "triage_auprc_probe": 0.308,
+      "lift10_us": 3.29,
+      "lift10_probe": 2.08,
+      "rec10_us": 32.9,
+      "rec10_probe": 20.8,
+      "sel50_decidable_us": 87.0,
+      "sel50_decidable_probe": 76.6,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0368,
+          "lift": 3.693
+        },
+        "2": {
+          "recall": 0.0805,
+          "lift": 4.036
+        },
+        "5": {
+          "recall": 0.1919,
+          "lift": 3.832
+        },
+        "10": {
+          "recall": 0.329,
+          "lift": 3.291
+        },
+        "15": {
+          "recall": 0.4379,
+          "lift": 2.918
+        },
+        "20": {
+          "recall": 0.5159,
+          "lift": 2.58
+        },
+        "30": {
+          "recall": 0.6504,
+          "lift": 2.168
+        },
+        "40": {
+          "recall": 0.7498,
+          "lift": 1.875
+        },
+        "50": {
+          "recall": 0.8175,
+          "lift": 1.635
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0277,
+          "lift": 2.773
+        },
+        "2": {
+          "recall": 0.0484,
+          "lift": 2.416
+        },
+        "5": {
+          "recall": 0.1084,
+          "lift": 2.167
+        },
+        "10": {
+          "recall": 0.2081,
+          "lift": 2.081
+        },
+        "15": {
+          "recall": 0.3022,
+          "lift": 2.015
+        },
+        "20": {
+          "recall": 0.3866,
+          "lift": 1.933
+        },
+        "30": {
+          "recall": 0.5363,
+          "lift": 1.787
+        },
+        "40": {
+          "recall": 0.6506,
+          "lift": 1.627
+        },
+        "50": {
+          "recall": 0.742,
+          "lift": 1.484
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 38.36,
+        "rigid_offset_pct": 25.22,
+        "probe_f1_pct": 40.81,
+        "canopy_shade_pct": 38.15,
+        "error_auroc_pct": 61.43,
+        "calibration_1_minus_ece_pct": 94.96
+      }
+    },
+    {
+      "id": "satmae_vitl16",
+      "name": "SatMAE",
+      "paradigm": "Hist",
+      "paradigm_name": "1st-Gen EO MAE",
+      "backbone": "ViT-L/16",
+      "stride": 16,
+      "params": "304M",
+      "historical": true,
+      "pareto": false,
+      "us_f1": 0.4239,
+      "us_sd": 0.0068,
+      "probe_f1": 0.3591,
+      "probe_sd": 0.0039,
+      "transfer_delta": -0.0649,
+      "us_ece_raw": 0.0577,
+      "us_ece_cal": 0.0562,
+      "probe_ece_raw": 0.104,
+      "probe_ece_cal": 0.1111,
+      "uav_010_f1": 0.3007,
+      "uav_015_f1": 0.2463,
+      "nat_050_f1": 0.3585,
+      "mech7_probe_f1": null,
+      "cause_ground_probe": null,
+      "err_auroc_probe": null,
+      "amb_auroc_sup": null,
+      "triage_auprc_us": 0.2279,
+      "triage_auprc_probe": 0.3233,
+      "lift10_us": 3.44,
+      "lift10_probe": 2.22,
+      "rec10_us": 34.4,
+      "rec10_probe": 22.2,
+      "sel50_decidable_us": 84.9,
+      "sel50_decidable_probe": 56.6,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0514,
+          "lift": 5.153
+        },
+        "2": {
+          "recall": 0.0908,
+          "lift": 4.552
+        },
+        "5": {
+          "recall": 0.2022,
+          "lift": 4.037
+        },
+        "10": {
+          "recall": 0.3436,
+          "lift": 3.437
+        },
+        "15": {
+          "recall": 0.4456,
+          "lift": 2.969
+        },
+        "20": {
+          "recall": 0.5287,
+          "lift": 2.644
+        },
+        "30": {
+          "recall": 0.6461,
+          "lift": 2.154
+        },
+        "40": {
+          "recall": 0.7532,
+          "lift": 1.883
+        },
+        "50": {
+          "recall": 0.8363,
+          "lift": 1.672
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0307,
+          "lift": 3.07
+        },
+        "2": {
+          "recall": 0.0571,
+          "lift": 2.852
+        },
+        "5": {
+          "recall": 0.1249,
+          "lift": 2.495
+        },
+        "10": {
+          "recall": 0.2216,
+          "lift": 2.216
+        },
+        "15": {
+          "recall": 0.3092,
+          "lift": 2.061
+        },
+        "20": {
+          "recall": 0.3926,
+          "lift": 1.963
+        },
+        "30": {
+          "recall": 0.54,
+          "lift": 1.8
+        },
+        "40": {
+          "recall": 0.6641,
+          "lift": 1.66
+        },
+        "50": {
+          "recall": 0.7719,
+          "lift": 1.544
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 39.78,
+        "rigid_offset_pct": null,
+        "probe_f1_pct": 35.91,
+        "canopy_shade_pct": null,
+        "error_auroc_pct": null,
+        "calibration_1_minus_ece_pct": 88.89
+      }
+    },
+    {
+      "id": "resnet50_imagenet1k",
+      "name": "ResNet-50",
+      "paradigm": "Hist",
+      "paradigm_name": "1st-Gen CNN Baseline",
+      "backbone": "ResNet-50",
+      "stride": 32,
+      "params": "25M",
+      "historical": true,
+      "pareto": false,
+      "us_f1": 0.4456,
+      "us_sd": 0.0208,
+      "probe_f1": 0.3842,
+      "probe_sd": 0.0144,
+      "transfer_delta": -0.0614,
+      "us_ece_raw": 0.0634,
+      "us_ece_cal": 0.0505,
+      "probe_ece_raw": 0.0901,
+      "probe_ece_cal": 0.0975,
+      "uav_010_f1": 0.3002,
+      "uav_015_f1": 0.2606,
+      "nat_050_f1": 0.3892,
+      "mech7_probe_f1": null,
+      "cause_ground_probe": null,
+      "err_auroc_probe": null,
+      "amb_auroc_sup": null,
+      "triage_auprc_us": 0.3083,
+      "triage_auprc_probe": 0.3734,
+      "lift10_us": 4.12,
+      "lift10_probe": 2.67,
+      "rec10_us": 41.2,
+      "rec10_probe": 26.7,
+      "sel50_decidable_us": 89.4,
+      "sel50_decidable_probe": 68.3,
+      "triage_curve_us": {
+        "1": {
+          "recall": 0.0728,
+          "lift": 7.3
+        },
+        "2": {
+          "recall": 0.1354,
+          "lift": 6.784
+        },
+        "5": {
+          "recall": 0.2622,
+          "lift": 5.235
+        },
+        "10": {
+          "recall": 0.4122,
+          "lift": 4.123
+        },
+        "15": {
+          "recall": 0.5064,
+          "lift": 3.375
+        },
+        "20": {
+          "recall": 0.5947,
+          "lift": 2.974
+        },
+        "30": {
+          "recall": 0.7001,
+          "lift": 2.334
+        },
+        "40": {
+          "recall": 0.7772,
+          "lift": 1.943
+        },
+        "50": {
+          "recall": 0.8406,
+          "lift": 1.681
+        }
+      },
+      "triage_curve_probe": {
+        "1": {
+          "recall": 0.0325,
+          "lift": 3.248
+        },
+        "2": {
+          "recall": 0.0646,
+          "lift": 3.228
+        },
+        "5": {
+          "recall": 0.1492,
+          "lift": 2.982
+        },
+        "10": {
+          "recall": 0.2673,
+          "lift": 2.674
+        },
+        "15": {
+          "recall": 0.3593,
+          "lift": 2.395
+        },
+        "20": {
+          "recall": 0.4427,
+          "lift": 2.213
+        },
+        "30": {
+          "recall": 0.5852,
+          "lift": 1.951
+        },
+        "40": {
+          "recall": 0.7053,
+          "lift": 1.763
+        },
+        "50": {
+          "recall": 0.7905,
+          "lift": 1.581
+        }
+      },
+      "queues_us": {},
+      "queues_probe": {},
+      "radar_6axis": {
+        "small_roofs_pct": 41.35,
+        "rigid_offset_pct": null,
+        "probe_f1_pct": 38.42,
+        "canopy_shade_pct": null,
+        "error_auroc_pct": null,
+        "calibration_1_minus_ece_pct": 90.25
+      }
+    }
+  ]
+}

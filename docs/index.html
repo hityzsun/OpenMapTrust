@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maps as Claims: OpenMapTrust</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>OpenMapTrust</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#overview">Overview</a>
+        <a href="#formulation">Maps as Claims</a>
+        <a href="#protocol">Benchmark</a>
+        <a href="#findings">Findings</a>
+        <a href="#demo-studio">Live Demo</a>
+        <a href="#release">Citation &amp; Data</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- LEFT FLOATING VERTICAL-SPINE OUTLINE (STRAIGHT FADING LINE, FLAT PALE DOTS, FLAT MINT ACTIVE PILL) -->
+  <aside class="toc-rail" id="toc-rail" aria-label="Page outline">
+    <svg class="toc-arc-svg" viewBox="0 0 28 360" width="28" height="360" aria-hidden="true">
+      <defs>
+        <linearGradient id="toc-fade-grad" gradientUnits="userSpaceOnUse" x1="14" y1="0" x2="14" y2="360">
+          <stop offset="0%" stop-color="#9AC1B8" stop-opacity="0"/>
+          <stop offset="18%" stop-color="#9AC1B8" stop-opacity="0.48"/>
+          <stop offset="50%" stop-color="#7EB3A7" stop-opacity="0.72"/>
+          <stop offset="82%" stop-color="#9AC1B8" stop-opacity="0.48"/>
+          <stop offset="100%" stop-color="#9AC1B8" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <line x1="14" y1="0" x2="14" y2="360" stroke="url(#toc-fade-grad)" stroke-width="1.35" stroke-linecap="round"/>
+    </svg>
+    <ul class="toc-list" id="toc-list">
+      <li style="--y:54px;"><a class="toc-link active" href="#hero-stage" data-target="hero-stage"><span class="toc-node"></span><span class="toc-txt">Globe</span></a></li>
+      <li style="--y:90px;"><a class="toc-link" href="#overview" data-target="overview"><span class="toc-node"></span><span class="toc-txt">Abstract</span></a></li>
+      <li style="--y:126px;"><a class="toc-link" href="#formulation" data-target="formulation"><span class="toc-node"></span><span class="toc-txt">Problem</span></a></li>
+      <li style="--y:162px;"><a class="toc-link" href="#protocol" data-target="protocol"><span class="toc-node"></span><span class="toc-txt">Benchmark</span></a></li>
+      <li style="--y:198px;"><a class="toc-link" href="#findings" data-target="findings"><span class="toc-node"></span><span class="toc-txt">Findings</span></a></li>
+      <li style="--y:234px;"><a class="toc-link" href="#triage" data-target="triage"><span class="toc-node"></span><span class="toc-txt">Triage</span></a></li>
+      <li style="--y:270px;"><a class="toc-link" href="#demo-studio" data-target="demo-studio"><span class="toc-node"></span><span class="toc-txt">Live Demo</span></a></li>
+      <li style="--y:306px;"><a class="toc-link" href="#release" data-target="release"><span class="toc-node"></span><span class="toc-txt">Cite &amp; Data</span></a></li>
+    </ul>
+  </aside>
+
+  <button class="toc-fab" id="toc-fab" aria-label="Toggle outline" aria-expanded="false">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="7" y1="3" x2="7" y2="21"/><circle cx="7" cy="8" r="1.8" fill="currentColor" stroke="none"/><circle cx="7" cy="12" r="2.2" fill="currentColor" stroke="none"/><circle cx="7" cy="16" r="1.8" fill="currentColor" stroke="none"/><line x1="13" y1="8" x2="20" y2="8"/><line x1="13" y1="12" x2="21" y2="12"/><line x1="13" y1="16" x2="19" y2="16"/></svg>
+    <span>Outline</span>
+  </button>
+  <div class="toc-backdrop" id="toc-backdrop" aria-hidden="true"></div>
+
+  <!-- HERO + LIVING GLOBAL OSM HEATMAP & REAL OSM<->EO REGIONAL LENS -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <div class="hero-top">
+        <div class="preprint-badge">arXiv Preprint · 2026</div>
+        <h1>Maps as Claims: <span class="hl">OpenMapTrust</span> for Verifying Open Vector Maps Against Earth Observation Evidence</h1>
+        <p class="authors">
+          Yuzhe Sun<span>·</span>Zhe Dong<span>·</span>Haochen Jiang<span>·</span>Yuchen Ma<span>·</span>Tianzhu Liu<span>·</span>Yanfeng Gu
+        </p>
+        <p class="affil">School of Electronics and Information Engineering, Harbin Institute of Technology</p>
+
+        <div class="btn-row">
+          <a class="btn primary" href="#demo-studio">Interactive Demo <span class="chip">Live</span></a>
+          <a class="btn" href="#release" data-dev="bibtex">arXiv <span class="chip">Soon</span></a>
+          <a class="btn" href="https://github.com/hityzsun/OpenMapTrust" target="_blank" rel="noopener">Code (GitHub)</a>
+          <a class="btn" href="#release">Hugging Face</a>
+          <a class="btn" href="#release">Baidu Netdisk</a>
+          <a class="btn" href="#release" data-dev="bibtex">Cite (BibTeX)</a>
+        </div>
+      </div>
+
+      <!-- UNIFIED BENTO STAGE: GLOBAL OSM DENSITY HEATMAP (LEFT) + REAL LIVE OSM<->EO LENS (RIGHT) -->
+      <div class="hero-stage" id="hero-stage">
+        <div class="hm-bar">
+          <div class="hm-bar-left">
+            <span class="hm-live-dot" aria-hidden="true"></span>
+            <span class="hm-bar-title">Global OpenStreetMap Density &amp; Regional Audit Tour</span>
+            <div class="hm-switch" id="hm-switch">
+              <button class="active" data-mode="tour">6-Continent Tour</button>
+              <button data-mode="sites">All 19 Audit Sites</button>
+            </div>
+          </div>
+          <div class="hm-legend">
+            <span>Sparse</span>
+            <span class="hm-ramp"></span>
+            <span>Dense (Log OSM Nodes)</span>
+            <button class="play-mini" id="hm-play" title="Pause or resume global tour">❚❚</button>
+          </div>
+        </div>
+
+        <div class="hero-bento">
+          <!-- LEFT: INTERACTIVE 3D WEBGL OSM-DENSITY GLOBE WITH CINEMATIC FLY-TO & PUSH-IN -->
+          <div class="hm-canvas globe-stage" id="globe-stage">
+            <canvas id="globe-gl" class="globe-canvas" aria-label="Interactive 3D Global OpenStreetMap Density Globe"></canvas>
+            <canvas id="globe-hud" class="globe-hud"></canvas>
+            <div class="globe-telemetry" id="globe-telemetry">47.56° N, 7.59° E · Drag to rotate</div>
+            <div class="globe-ctrls" aria-label="Globe camera controls">
+              <button class="g-ctrl" id="g-zoom-in" title="Zoom in">+</button>
+              <button class="g-ctrl" id="g-zoom-out" title="Zoom out">−</button>
+              <button class="g-ctrl wide" id="g-orbit" title="Reset orbital view">Orbit</button>
+            </div>
+          </div>
+
+          <!-- RIGHT: REAL RENDERED OPENSTREETMAP <-> REAL ORIGINAL EO IMAGERY LENS -->
+          <aside class="geo-lens" id="geo-lens" aria-live="polite">
+            <div class="lens-head">
+              <div>
+                <div class="lens-kicker" id="lens-kicker">WESTERN EUROPE · DENSE CORE</div>
+                <div class="lens-city" id="lens-city">Basel, Switzerland</div>
+              </div>
+              <span class="lens-gsd" id="lens-gsd">0.50 m Aerial</span>
+            </div>
+
+            <div class="lens-curtain" id="lens-curtain" title="Drag to compare OpenStreetMap rendering against satellite imagery">
+              <span class="lens-tag l">OpenStreetMap</span>
+              <span class="lens-tag r">EO Imagery</span>
+              <img id="lens-img-osm" src="assets/regions/basel_osm.jpg" alt="Real OpenStreetMap cartographic rendering" />
+              <div class="lens-over" id="lens-over">
+                <img id="lens-img-eo" src="assets/regions/basel_eo.jpg" alt="Matched aerial and satellite imagery" />
+              </div>
+              <div class="lens-line" id="lens-line">
+                <div class="lens-knob">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="lens-metrics">
+              <div class="lm-box">
+                <span class="lm-val" id="lens-def">13.9%</span>
+                <span class="lm-lbl">Defect Rate</span>
+              </div>
+              <div class="lm-box">
+                <span class="lm-val" id="lens-unv">12.3%</span>
+                <span class="lm-lbl">Unverifiable</span>
+              </div>
+              <div class="lm-box">
+                <span class="lm-val" id="lens-cnt">755</span>
+                <span class="lm-lbl">Audited Claims</span>
+              </div>
+            </div>
+
+            <p class="lens-desc" id="lens-desc">
+              Mature European editing captures dense historic roofs, yet asynchronous updates still leave structural mismatches requiring object-level verification.
+            </p>
+          </aside>
+        </div>
+
+        <!-- AUTO-PROGRESSING 6-CITY RAIL (CLICKABLE, ZERO CLICKING REQUIRED) -->
+        <div class="tour-rail" id="tour-rail"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 0: ABSTRACT & OVERVIEW -->
+  <section class="sec" id="overview">
+    <div class="wrap">
+      <div class="prose">
+        <div class="sec-kicker">Abstract</div>
+        <h2>Why open vector maps must be audited as falsifiable claims</h2>
+        <p class="body">
+          Open vector maps—exemplified by <strong>OpenStreetMap (OSM)</strong>—have become dual-purpose infrastructure: they power humanitarian response, navigation, and urban analytics, while simultaneously supplying default pixel-level supervision for Earth observation (EO) foundation models. Yet collaboratively maintained vector databases provide <strong>no object-level guarantee of completeness, geometric alignment, or temporal currency</strong>. Treating raw community vectors as clean ground truth propagates structural omissions and stale footprints into both operational decisions and pretrained representations.
+        </p>
+        <p class="body">
+          We introduce <strong>OpenMapTrust</strong>, an observational verification paradigm and benchmark that reframes each vector feature or candidate map addition as an explicit geographic claim audited against independent high-resolution aerial and sub-decimeter drone imagery. Across <strong>49,786 usable human-audited claims</strong> spanning <strong>19 regions in 9 countries</strong> (0.10–1.25 m GSD) and <strong>13 frozen vision and EO foundation models</strong> across five architectural paradigms, our study demonstrates that no single encoder dominates every verification role: four distinct models span the cross-domain Pareto frontier, <strong>21.1%</strong> of claims (10,496) require explicit abstention as visually unverifiable, and temperature-calibrated uncertainty turns frozen backbones into high-yield auditing assistants delivering <strong>4.71×</strong> defect-capture lift on U.S. aerial imagery and <strong>2.93×</strong> in zero-shot international transfer.
+        </p>
+
+        <div class="metrics-bar">
+          <div><div class="m-val">49,786</div><div class="m-lbl">Usable Claims (50k Audited)</div></div>
+          <div><div class="m-val">9 Countries</div><div class="m-lbl">19 Regions · 2,576 Scenes</div></div>
+          <div><div class="m-val">13 + 2 FMs</div><div class="m-lbl">5 Architectural Paradigms</div></div>
+          <div><div class="m-val">4.71× / 2.93×</div><div class="m-lbl">@10% Review Defect Lift</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: PROBLEM FORMULATION (RAW ORIGINAL BERLIN ORTHOPHOTO + LIVE SVG OSM VECTORS + FIG. 1) -->
+  <section class="sec" id="formulation">
+    <div class="wrap">
+      <div class="sec-divider">
+        <div class="prose">
+          <div class="sec-kicker">01 · Problem Formulation</div>
+          <h2>Decoupling visible physical agreement from unobservable change timing</h2>
+          <p class="body">
+            Standard map extraction predicts dense pixel masks and discards vector object identity; conversely, intrinsic OSM analytics rely solely on contributor edit histories without examining physical imagery. <strong>OpenMapTrust</strong> anchors inference on an individual identifiable map claim <span class="math-expr">c<sub>i</sub> = (g<sub>i</sub>, &tau;<sub>i</sub>, s<sub>i</sub>)</span> paired with co-registered orthophoto evidence <span class="math-expr">I<sub>s<sub>i</sub></sub></span>. Because imagery capture dates and vector edit timestamps are often asynchronous or unlisted across public archives, verification judges <strong>present-scene observational agreement</strong>—separating clear physical support, geometric misalignment, contradiction/omission, and visual unverifiability (tree canopy, deep shadow, optical blur, or resolution limits).
+          </p>
+        </div>
+
+        <!-- 100% RAW UNTOUCHED OFFICIAL 2026 BERLIN ORTHOPHOTO + LIVE PROGRAMMATIC SVG OSM VECTORS -->
+        <div class="curtain-feature">
+          <div class="berlin-stage" id="berlin-stage" role="slider" aria-label="Compare raw official aerial orthophoto against live OpenStreetMap vector footprints" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+            <span class="stage-pill l">Raw EO Orthophoto · Berlin-Mitte (0.26 m DOP 2026)</span>
+            <span class="stage-pill r">Live OSM Vector Overlay · Buildings, Roads &amp; 12 m Ring</span>
+            <img src="assets/berlin_eo_raw.jpg" alt="Untouched official 2026 Berlin-Mitte aerial orthophoto" />
+            <div class="berlin-over" id="berlin-over">
+              <img src="assets/berlin_eo_raw.jpg" alt="Berlin-Mitte aerial orthophoto with live OpenStreetMap vector overlay" />
+              <svg id="berlin-svg" viewBox="0 0 1280 660" preserveAspectRatio="xMidYMid slice"></svg>
+            </div>
+            <div class="scan-bar" id="berlin-handle">
+              <div class="scan-knob">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 3 12 9 6"/><polyline points="15 6 21 12 15 18"/></svg>
+              </div>
+            </div>
+          </div>
+          <div class="feature-cap">
+            <span id="berlin-cap-text"><strong>Raw orthophoto co-registered with live OpenStreetMap vectors (Berlin-Mitte).</strong> Programmatic SVG footprints (emerald), street centerlines (white), and an audited target building claim (coral) with its exact physical 12 m Euclidean context ring (dashed amber) projected directly onto untouched GDI Berlin DOP 2026 aerial imagery.</span>
+            <button class="play-mini" id="berlin-play">❚❚ Auto-sweep</button>
+          </div>
+        </div>
+
+        <!-- REAL FINALIZED FIG. 1 -->
+        <figure class="plate-figure">
+          <button class="plate-img-btn" data-zoom="assets/figures/fig1_open_vector_maps.png" data-title="Fig. 1 — Collaborative Open Vector Maps, Primitives, and Empirical Quality Limitations">
+            <img src="assets/figures/fig1_open_vector_maps.png" alt="Figure 1: Open vector maps workflow, Berlin-Mitte primitives, and empirical data limitations" />
+          </button>
+          <figcaption class="plate-caption">
+            <strong>Fig. 1 · Open vector maps as falsifiable geographic claims (illustrated in Berlin).</strong> (a) Global collaborative mapping density and contributor workflows. (b) Point, line, and polygon primitives in Berlin-Mitte underpinning navigation, urban analytics, disaster response, and EO training. (c) Three pervasive data-quality failures across historical snapshots: asynchronous building update years (2015–2026), omitted newly constructed wings, and delayed functional tag revisions.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: BENCHMARK & CONTROLLED SPATIAL PROBING PROTOCOL -->
+  <section class="sec" id="protocol">
+    <div class="wrap">
+      <div class="sec-divider">
+        <div class="prose">
+          <div class="sec-kicker">02 · OpenMapTrust-v1 Benchmark &amp; Probing Protocol</div>
+          <h2>49,786 claims across 4 queues, 30 failure causes, and a 12.5× resolution span</h2>
+          <p class="body">
+            From 1.36 million raw candidates across 44 urban zones, <strong>50,000</strong> claims underwent structured human verification under a blind-first dual-viewport protocol (excluding 214 tile-ingest errors to form <strong>49,786 usable claims</strong> across 2,576 strictly scene-disjoint tiles). The benchmark spans four operational queues: <strong>Existing Buildings</strong> (29,845), <strong>Candidate Omissions</strong> (12,468), <strong>Road Segments</strong> (5,480), and <strong>Road Junctions</strong> (1,993). Every non-supported decision requires one of <strong>30 mandatory physical cause codes</strong>—distinguishing rigid translation offsets, outline mismatches, parcel merges, and demolished structures from visually unverifiable occlusions (21.1% overall).
+          </p>
+          <p class="body">
+            To isolate intrinsic pretrained spatial representations without architectural fine-tuning confounders, every foundation model is evaluated completely frozen using parameter-free <strong>4× upsampled mask pooling</strong> over each claim geometry and its physical <strong>12-meter exterior Euclidean neighborhood ring</strong>: <span class="math-expr">z<sub>i</sub> = [z<sub>tgt</sub>; z<sub>ring</sub>; z<sub>glb</sub>; z<sub>tgt</sub> &minus; z<sub>ring</sub>] &isin; &Ropf;<sup>4D</sup></span>. Queue-specific LayerNorm linear heads are trained strictly on U.S. 1.25 m NAIP scenes (29,879 train / 5,003 val / 5,011 test), calibrated via validation L-BFGS temperature scaling, and evaluated zero-shot across <strong>14 international regions in 8 countries</strong> (9,893 claims from 0.50 m national aerial down to 0.10 m community UAV mosaics), where actionable defect rates more than double from <strong>7.76%</strong> to <strong>17.00%</strong>.
+          </p>
+        </div>
+
+        <!-- TABBED FULL-RES PUBLICATION PLATES: FIG. 3 & FIG. 4 -->
+        <figure class="plate-figure">
+          <div class="plate-tabs-bar">
+            <div class="hm-switch" id="proto-tabs">
+              <button class="active" data-plate="fig3">Fig. 3 · Verification Protocol &amp; Outcomes</button>
+              <button data-plate="fig4">Fig. 4 · Nine-Country Corpus &amp; Splits</button>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-3);">Click figure to enlarge</span>
+          </div>
+          <button class="plate-img-btn" id="proto-zoom" data-zoom="assets/figures/fig3_protocol_outcomes.png" data-title="Fig. 3 — Observational Verification Protocol and Physical Audit Outcomes">
+            <img id="proto-img" src="assets/figures/fig3_protocol_outcomes.png" alt="Figure 3: Verification protocol and outcomes" />
+          </button>
+          <figcaption class="plate-caption" id="proto-cap">
+            <strong>Fig. 3 · Observational verification protocol and physical audit outcomes (N = 49,786).</strong> Co-registered target footprints and 12 m exterior rings map into four queue-specific verdict distributions, highlighting both high omission false-alarm rates (57.5% extractor spillover/clutter) and the 21.1% share (10,496 claims) of visually unverifiable claims driven by blur, low resolution, tile clipping, canopy, and deep shadow.
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: FIVE PARADIGMS, EMPIRICAL FINDINGS & AUTO-ANIMATED VISUAL LEADERBOARD -->
+  <section class="sec" id="findings">
+    <div class="wrap">
+      <div class="sec-divider">
+        <div class="prose">
+          <div class="sec-kicker">03 · Foundation-Model Evaluation &amp; Findings</div>
+          <h2>No single foundation model wins: operational tasks select architectures</h2>
+          <p class="body">
+            We benchmark <strong>13 representative 2024–2026 vision and Earth observation foundation models</strong> spanning five distinct pretraining paradigms—<strong>G1</strong> EO Masked Modeling (<em>Clay v1.5, TerraMind 1.0, Scale-MAE, DOFA, Copernicus-FM</em>), <strong>G2</strong> Orbital Discriminative SSL (<em>DINOv3-SAT, SkySense-HR</em>), <strong>G3</strong> Open-World Multi-Scale SSL (<em>DINOv3-Web, DINOv2</em>), <strong>G4</strong> Dense Map &amp; Mask Supervision (<em>SatlasPretrain, SAM 3</em>), and <strong>G5</strong> Vision–Language Alignment (<em>SigLIP 2, RemoteCLIP</em>)—alongside two historical controls (<em>SatMAE, ImageNet ResNet-50</em>) across three random seeds.
+          </p>
+        </div>
+
+        <!-- REAL FIG. 5 & FIG. 2 -->
+        <figure class="plate-figure">
+          <div class="plate-tabs-bar">
+            <div class="hm-switch" id="find-tabs">
+              <button class="active" data-plate="fig5">Fig. 5 · Cross-Domain Pareto &amp; 6-Axis Capabilities</button>
+              <button data-plate="fig2">Fig. 2 · Five Pretraining Paradigms (G1–G5)</button>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:0.72rem;color:var(--ink-3);">Click figure to enlarge</span>
+          </div>
+          <button class="plate-img-btn" id="find-zoom" data-zoom="assets/figures/fig5_pareto_radar.png" data-title="Fig. 5 — Cross-Domain Pareto Frontier and Six-Axis Diagnostic Capabilities">
+            <img id="find-img" src="assets/figures/fig5_pareto_radar.png" alt="Figure 5: Cross-domain Pareto frontier and six-axis capability radar" />
+          </button>
+          <figcaption class="plate-caption" id="find-cap">
+            <strong>Fig. 5 · Cross-domain reversal and six-axis capability trade-offs.</strong> Four distinct architectures—<em>SatlasPretrain</em> (G4), <em>SAM 3</em> (G4), <em>DINOv3-SAT</em> (G2), and <em>DINOv3-Web</em> (G3)—span the Pareto frontier between U.S. 1.25 m matched aerial auditing and zero-shot 8-country transfer. Right: six diagnostic axes reveal sharp specialization across small roofs, rigid offsets, cross-continent transfer, canopy abstention, self-error AUROC, and calibration reliability.
+          </figcaption>
+        </figure>
+
+        <!-- 4 HIGH-SIGNAL ANALYTICAL FINDINGS -->
+        <div class="findings-grid">
+          <div class="finding-card">
+            <div class="f-num">FINDING 01 · CROSS-DOMAIN REVERSAL</div>
+            <h4>Map supervision leads in-domain; open-world SSL leads transfer</h4>
+            <p><strong>SatlasPretrain</strong> (G4) achieves the highest U.S. 1.25 m Macro-F1 (<strong>0.4977</strong>) and road-junction accuracy, but suffers a <strong>&minus;0.118</strong> transfer drop on international sensors. Multi-distance open-world SSL flips the ranking: <strong>DINOv3-Web</strong> leads 8-country transfer (<strong>0.4638</strong>, &minus;0.011 drop) and <strong>DINOv2</strong> leads 0.10 m community UAV tiles (<strong>0.3495</strong>).</p>
+          </div>
+          <div class="finding-card">
+            <div class="f-num">FINDING 02 · SPATIAL LOCALIZATION ABLATION</div>
+            <h4>Target + 12 m ring pooling defeats scene-level shortcuts</h4>
+            <p>Controlled DINOv2 feature-block ablations show that global scene vectors alone (<span class="math-expr">z<sub>glb</sub></span>) collapse to <strong>0.3286</strong> U.S. and <strong>0.2398</strong> 8-country Macro-F1. Adding target interior pooling, the physical 12 m exterior ring, and their explicit boundary contrast restores <strong>+0.134</strong> in-domain and <strong>+0.203</strong> cross-continent Macro-F1.</p>
+          </div>
+          <div class="finding-card">
+            <div class="f-num">FINDING 03 · CALIBRATION &amp; ABSTENTION</div>
+            <h4>Language alignment anchors thresholds; DINOv3-Web knows when it errs</h4>
+            <p>Vision–language backbones achieve the lowest zero-shot calibration error across continents (<strong>RemoteCLIP 0.0504</strong> ECE; <strong>SigLIP 2 0.0581</strong>). Meanwhile, <strong>DINOv3-Web</strong> leads intrinsic self-error detection via predictive entropy (<strong>0.6739</strong> AUROC) and canopy/shadow abstention attribution (<strong>46.2%</strong> F1).</p>
+          </div>
+          <div class="finding-card">
+            <div class="f-num">FINDING 04 · STRIDE &amp; TASK COUPLING</div>
+            <h4>Fine token stride preserves small roofs; orbital SSL maximizes defect recall</h4>
+            <p>Stride-8 aerial reconstruction in <strong>Clay v1.5</strong> (G1) leads small buildings under 50 m&sup2; (<strong>46.5%</strong> F1), whereas coarse /32 pooling in SkySense-HR blurs compact structures. For zero-shot defect prioritization, sub-meter orbital self-distillation (<strong>DINOv3-SAT</strong>, G2) achieves the top pooled AUPRC (<strong>0.4381</strong>) and <strong>2.93&times;</strong> review lift.</p>
+          </div>
+        </div>
+
+        <!-- AUTO-ANIMATED MULTI-ROLE VISUAL LEADERBOARD (MODELS GLIDE & RE-RANK AUTOMATICALLY!) -->
+        <div class="vboard" id="vboard">
+          <div class="vb-head">
+            <div>
+              <div class="vb-kicker">LIVE MULTI-ROLE LEADERBOARD · AUTO-CYCLING ACROSS TASKS</div>
+              <div class="vb-insight" id="vb-insight">SatlasPretrain leads U.S. 1.25 m (0.4977), while DINOv3-Web flips to #1 in zero-shot 8-country transfer (0.4638).</div>
+            </div>
+            <div class="vb-controls">
+              <div class="vb-legend-dots">
+                <span><i style="background:var(--g3)"></i>G3 Open-World</span>
+                <span><i style="background:var(--g2)"></i>G2 Orbital</span>
+                <span><i style="background:var(--g4)"></i>G4 Map/Mask</span>
+                <span><i style="background:var(--g5)"></i>G5 VLM</span>
+                <span><i style="background:var(--g1)"></i>G1 EO MAE</span>
+              </div>
+              <button class="play-mini" id="vb-play" title="Pause or resume leaderboard cycling">❚❚</button>
+            </div>
+          </div>
+
+          <div class="vb-tabs" id="vb-tabs">
+            <button class="vb-tab active" data-metric="reversal"><span>Transfer Reversal</span><i class="vb-prog"></i></button>
+            <button class="vb-tab" data-metric="uav"><span>0.10 m UAV</span><i class="vb-prog"></i></button>
+            <button class="vb-tab" data-metric="ece"><span>Calibration (ECE ↓)</span><i class="vb-prog"></i></button>
+            <button class="vb-tab" data-metric="lift"><span>Triage Lift@10%</span><i class="vb-prog"></i></button>
+            <button class="vb-tab" data-metric="auroc"><span>Error AUROC</span><i class="vb-prog"></i></button>
+          </div>
+
+          <div class="vb-axis-row" id="vb-axis-row"></div>
+          <div class="vb-tracks" id="vb-tracks"></div>
+
+          <!-- SECONDARY COLLAPSIBLE FULL 10-COLUMN NUMERIC TABLE FOR REVIEWERS -->
+          <details class="raw-tbl-drawer" id="raw-tbl-drawer">
+            <summary>
+              <span>Inspect full 10-column numeric table (13 FMs + SatMAE &amp; ResNet-50, 3-seed ± SD)</span>
+              <span class="drawer-caret">Expand ↓</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="tbl-bar">
+                <div class="f-pills" id="g-filters">
+                  <button class="f-pill active" data-g="ALL">All (13)</button>
+                  <button class="f-pill" data-g="G3">G3</button>
+                  <button class="f-pill" data-g="G2">G2</button>
+                  <button class="f-pill" data-g="G4">G4</button>
+                  <button class="f-pill" data-g="G5">G5</button>
+                  <button class="f-pill" data-g="G1">G1</button>
+                </div>
+                <label style="font-size:0.79rem;color:var(--ink-2);display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" id="tog-hist" checked style="accent-color:var(--accent);" /> Include Historical Controls (SatMAE, ResNet-50)
+                </label>
+              </div>
+              <div class="tbl-scroll">
+                <table class="bt" id="lb-table">
+                  <thead>
+                    <tr>
+                      <th data-col="name">Model</th>
+                      <th data-col="paradigm">Group</th>
+                      <th data-col="stride">Backbone</th>
+                      <th data-col="us_f1" class="num">U.S. F1 ↑</th>
+                      <th data-col="probe_f1" class="num">8-Ctry F1 ↑</th>
+                      <th data-col="uav_010_f1" class="num">0.10 m UAV ↑</th>
+                      <th data-col="probe_ece_cal" class="num">ECE ↓</th>
+                      <th data-col="mech7_probe_f1" class="num">7-Way ↑</th>
+                      <th data-col="err_auroc_probe" class="num">AUROC ↑</th>
+                      <th data-col="lift10_probe" class="num">Lift@10% ↑</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lb-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: HUMAN-IN-THE-LOOP TRIAGE (REAL FIG. 6 + AUTO-CYCLING MULTI-COUNTRY CASE INSPECTOR) -->
+  <section class="sec" id="triage">
+    <div class="wrap">
+      <div class="sec-divider">
+        <div class="prose">
+          <div class="sec-kicker">04 · Operational Auditing &amp; Qualitative Cases</div>
+          <h2>Calibrated uncertainty turns frozen encoders into high-yield auditing assistants</h2>
+          <p class="body">
+            Rather than replacing human mappers with silent automated edits, OpenMapTrust scores every map claim for <strong>three-way operational routing</strong>: low-entropy supported claims pass automatically; high-entropy or occluded scenes defer explicitly to human review; and top-ranked defect candidates populate prioritized MapRoulette/JOSM audit queues. Inspecting only the top <strong>10%</strong> of ranked claims captures <strong>47.1%</strong> of U.S. map defects (<strong>4.71&times;</strong> lift over random patrol via <em>SatlasPretrain</em>) and <strong>29.3%</strong> of zero-shot international defects (<strong>2.93&times;</strong> lift via <em>DINOv3-SAT</em>), more than doubling raw extractor heuristics (1.43&times;).
+          </p>
+        </div>
+
+        <!-- REAL FINALIZED FIG. 6 -->
+        <figure class="plate-figure">
+          <button class="plate-img-btn" data-zoom="assets/figures/fig6_hitl_workflow.png" data-title="Fig. 6 — Human-in-the-Loop Triage Workflow and Ten Multi-Country Verification Cases">
+            <img src="assets/figures/fig6_hitl_workflow.png" alt="Figure 6: Human-in-the-loop triage workflow and ten multi-country cases with half-violin posteriors" />
+          </button>
+          <figcaption class="plate-caption">
+            <strong>Fig. 6 · Human-in-the-loop screening across ten multi-country claims.</strong> Calibrated upper half-violin waveforms encode both class probability (peak height) and predictive entropy (spread width): confident auto-passes and flagged omissions (a–f), high-entropy canopy/ramp deferrals routed to human experts (g–h), and residual high-confidence failure modes such as demolished tank pads and mean-pooled road offsets (i–j).
+          </figcaption>
+        </figure>
+
+        <!-- SINGLE-SCREEN INTERACTIVE COMMERCIAL MAP VERIFICATION DEMO (5 CITIES × 5 PARADIGMS) -->
+        <div class="demo-studio" id="demo-studio">
+          <div class="ds-bar">
+            <div class="ds-scenes" id="ds-scenes" role="tablist" aria-label="Select city scene"></div>
+            <div class="ds-models" id="ds-models" role="tablist" aria-label="Select foundation model"></div>
+          </div>
+
+          <div class="ds-stage">
+            <!-- LEFT: CLEAN COMMERCIAL MAP (HOVER TO PREVIEW, CLICK TO LOCK) -->
+            <div class="ds-map-pane" id="ds-map-stage">
+              <svg id="ds-map-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-label="Interactive commercial map with clickable buildings and roads">
+                <rect width="1000" height="1000" fill="#FBF9F5"></rect>
+                <image id="ds-map-base" href="" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid slice"></image>
+                <image id="ds-map-underlay" href="" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid slice" opacity="0"></image>
+                <g id="ds-active-ring"></g>
+                <g id="ds-claims-layer"></g>
+              </svg>
+
+              <div class="ds-float-tl" id="ds-lock-pill">Hover to inspect · Click to pin</div>
+
+              <div class="ds-float-bl">
+                <span><i style="background:#D98A1B;"></i>Misaligned</span>
+                <span><i style="background:#CF4947;"></i>Defect</span>
+                <span><i style="background:#7A63B8;"></i>Unverif.</span>
+                <span><i style="background:#12856E;opacity:0.45;"></i>Supported</span>
+              </div>
+
+              <div class="ds-float-br">
+                <button class="ds-fbtn active" id="ds-layer-vec">Map</button>
+                <button class="ds-fbtn" id="ds-layer-hyb">Sat</button>
+                <span class="ds-fsep"></span>
+                <button class="ds-fbtn" id="ds-map-zi" title="Zoom in">+</button>
+                <button class="ds-fbtn" id="ds-map-zo" title="Zoom out">−</button>
+                <button class="ds-fbtn" id="ds-map-zr" title="Reset view">1:1</button>
+              </div>
+            </div>
+
+            <!-- RIGHT: SMOOTH-GLIDING SATELLITE LOUPE + COMPACT CONFIDENCE READOUT -->
+            <div class="ds-right-pane">
+              <div class="ds-eo-pane" id="ds-eo-stage">
+                <svg id="ds-eo-svg" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid slice" aria-label="Matched satellite close-up">
+                  <image id="ds-eo-img" href="" x="0" y="0" width="1000" height="1000" preserveAspectRatio="xMidYMid slice"></image>
+                  <g id="ds-eo-overlay"></g>
+                </svg>
+                <div class="ds-eo-tag" id="ds-claim-title">#1 · Building · 0.50 m</div>
+                <button class="ds-eo-ovbtn active" id="ds-eo-ov-btn" title="Toggle vector footprint & 12 m ring">Vectors</button>
+              </div>
+
+              <div class="ds-readout">
+                <div class="ds-rd-head">
+                  <div class="ds-rd-verdict">
+                    <strong id="ds-pred-badge">Misaligned</strong>
+                    <span class="ds-rd-conf" id="ds-pred-conf">78.4%</span>
+                  </div>
+                  <div class="ds-rd-meta">
+                    <span class="ds-rd-ent" id="ds-pred-ent">H 0.34</span>
+                    <span class="ds-rd-human" id="ds-human-pill" style="display:none;"></span>
+                  </div>
+                </div>
+
+                <div class="ds-bars" id="ds-probs"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: CITATION FIRST (BIBTEX DEFAULT!) + OPEN RELEASE & SDK -->
+  <section class="release-band" id="release">
+    <div class="wrap">
+      <div class="sec-kicker">05 · Citation &amp; Open Release</div>
+      <h2 style="margin-bottom:26px;">Cite OpenMapTrust &amp; Access Data / SDK</h2>
+
+      <div class="rel-grid">
+        <!-- LEFT/FIRST: BIBTEX FIRST BY DEFAULT! -->
+        <div class="code-shell">
+          <div class="code-bar">
+            <div class="c-tabs" id="c-tabs">
+              <button class="c-tab active" data-tab="bibtex">BibTeX</button>
+              <button class="c-tab" data-tab="plugin">backbone.py</button>
+              <button class="c-tab" data-tab="cli">cli.sh</button>
+            </div>
+            <button class="c-copy" id="c-copy">Copy BibTeX</button>
+          </div>
+          <pre class="code-body" id="code-body"></pre>
+        </div>
+
+        <!-- RIGHT: OPEN DATA, HUGGING FACE, BAIDU NETDISK & LICENSES -->
+        <div>
+          <p class="body" style="font-size:0.9rem;margin-bottom:16px;">
+            If you find <strong>OpenMapTrust</strong> useful for evaluating foundation models or auditing open vector maps, please cite our preprint. Software is released under <strong>MIT</strong>, human audit labels under <strong>CC BY 4.0</strong>, OSM vectors under <strong>ODbL 1.0</strong>, and a <strong>98.6%</strong> non-ShareAlike subset (49,081 claims) excludes Freetown's 705 CC BY-SA UAV tasks.
+          </p>
+          <div class="dl-stack">
+            <a class="dl-row" href="https://github.com/hityzsun/OpenMapTrust/blob/main/benchmark_data/openmaptrust_v1_annotations_49786.parquet" target="_blank" rel="noopener">
+              <div><div class="dl-t">Annotations &amp; Frozen Splits (Parquet)</div><div class="dl-m">49,786 usable claims · 30 causes · 603 KB</div></div>
+              <span class="dl-s">GitHub ↓</span>
+            </a>
+            <a class="dl-row" href="https://github.com/hityzsun/OpenMapTrust/blob/main/huggingface_dataset_card/README.md" target="_blank" rel="noopener">
+              <div><div class="dl-t">Hugging Face Datasets</div><div class="dl-m">Full imagery crops + vector Parquet shards</div></div>
+              <span class="dl-s">Uploading</span>
+            </a>
+            <a class="dl-row" href="https://github.com/hityzsun/OpenMapTrust/blob/main/DATA_LICENSES.md" target="_blank" rel="noopener">
+              <div><div class="dl-t">Baidu Netdisk (百度网盘)</div><div class="dl-m">China mirror · Parquet shards + full scenes</div></div>
+              <span class="dl-s">Uploading</span>
+            </a>
+            <a class="dl-row" href="https://github.com/hityzsun/OpenMapTrust/blob/main/demo/README.md" target="_blank" rel="noopener">
+              <div><div class="dl-t">Local Verification Studio</div><div class="dl-m">Gradio Space / Local Flask · MapRoulette GeoJSON</div></div>
+              <span class="dl-s">python demo/app.py</span>
+            </a>
+            <a class="dl-row" href="https://github.com/hityzsun/OpenMapTrust/blob/main/DATA_LICENSES.md" target="_blank" rel="noopener">
+              <div><div class="dl-t">Per-Archive Attribution &amp; License Matrix</div><div class="dl-m">USDA NAIP · IGN · LINZ · swisstopo · PDOK · QSpatial · OAM</div></div>
+              <span class="dl-s">DATA_LICENSES.md ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <span>OpenMapTrust · Harbin Institute of Technology</span>
+        <span>arXiv Preprint · 2026</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- FULL-SCREEN FIGURE LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure">
+    <div class="lb-box">
+      <div class="lb-top">
+        <span id="lb-title">Figure</span>
+        <button class="lb-close" id="lb-close">Esc · Close</button>
+      </div>
+      <img id="lb-img" src="" alt="Enlarged publication figure" />
+    </div>
+  </div>
+
+  <script src="world_data.js"></script>
+  <script src="globe_texture.js"></script>
+  <script src="globe3d.js"></script>
+  <script src="berlin_vectors.js"></script>
+  <script src="demo_scenes.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
