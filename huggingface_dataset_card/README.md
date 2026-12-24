@@ -3,8 +3,8 @@ pretty_name: OpenMapTrust-v1
 language:
   - en
 license: other
-license_name: multi-source-open-geospatial (CC-BY-4.0 / ODbL-1.0 / Public-Domain)
-license_link: DATA_LICENSES.md
+license_name: multi-source-open-geospatial
+license_link: https://huggingface.co/datasets/hityzsun/OpenMapTrust-v1/blob/main/DATA_LICENSES.md
 size_categories:
   - 10K<n<100K
 task_categories:
