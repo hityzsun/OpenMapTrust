@@ -7,8 +7,8 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-Coming_Soon-B31B1B?style=flat-square)](README.md#citation)
 [![Project Page](https://img.shields.io/badge/Project_Page-Live_Interactive-137966?style=flat-square)](https://hityzsun.github.io/OpenMapTrust/)
-[![Hugging Face](https://img.shields.io/badge/Dataset-Hugging_Face-2468A2?style=flat-square)](huggingface_dataset_card/README.md)
-[![Baidu Netdisk](https://img.shields.io/badge/Mirror-Baidu_Netdisk-0E1F24?style=flat-square)](DATA_LICENSES.md)
+[![Hugging Face](https://img.shields.io/badge/Dataset-Hugging_Face-2468A2?style=flat-square)](https://huggingface.co/datasets/hityzsun/OpenMapTrust-v1)
+[![Baidu Netdisk](https://img.shields.io/badge/Mirror-Baidu_Netdisk_(efsf)-0E1F24?style=flat-square)](https://pan.baidu.com/s/1YTy_w_7m1lfzWmSsRJX2aQ?pwd=efsf)
 [![Live Demo](https://img.shields.io/badge/Live_Demo-5_Cities_%C3%97_5_FMs-B27E18?style=flat-square)](https://hityzsun.github.io/OpenMapTrust/#demo-studio)
 [![License](https://img.shields.io/badge/Code-MIT-51666C?style=flat-square)](LICENSE)
 
@@ -161,6 +161,15 @@ OpenMapTrust/
 ├── LICENSE                        # MIT License for software & SDK
 └── pyproject.toml                 # Package build & CLI entrypoint specification
 ```
+
+---
+
+## Dataset Access (`3.99 GB` · `49,786` Claims · `2,576` Full Scenes)
+
+| Mirror | Link | Access Details |
+| :--- | :--- | :--- |
+| **Hugging Face Datasets** | [`hityzsun/OpenMapTrust-v1`](https://huggingface.co/datasets/hityzsun/OpenMapTrust-v1) | 10 Parquet crop shards (`807 MB`, Dataset Viewer ready) + 3 lossless full-scene archives (`3.19 GB`) + desensitized manifests & `SHA256SUMS.txt` |
+| **Baidu Netdisk (百度网盘)** | [`OpenMapTrust_v1_Release.zip`](https://pan.baidu.com/s/1YTy_w_7m1lfzWmSsRJX2aQ?pwd=efsf) | Extraction code (`提取码`): **`efsf`** — complete China mirror identical to the Hugging Face release |
 
 ---
 

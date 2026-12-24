@@ -47,9 +47,25 @@ Rather than predicting another dense pixel segmentation mask and discarding obje
 
 ---
 
-## Dataset Composition (`49,786` Usable Claims; `50,000` Audited)
+## Package Contents (`3.99 GB` Total · `49,786` Usable Claims · `2,576` Full Scenes)
 
-Out of `50,000` audited claim tasks across `2,583` scenes in `19` study regions, `214` tasks (`0.43%`) encountered tile-boundary or raster-ingest defects and are documented separately in `ingest_exclusions_214.jsonl`, yielding **`49,786` usable claim-evidence pairs across `2,576` scenes**:
+This release provides **both** ready-to-preview Hugging Face Parquet shards and lossless original full-scene archives (with ShareAlike imagery cleanly isolated):
+
+- **`data/*.parquet` (`807 MB`, 10 shards)**: All `49,786` claims with co-registered local RGB aerial/UAV crops, crop-local pixel GeoJSON geometries, 30 physical failure codes, and SPDX license tags—compatible with Hugging Face Dataset Viewer and `datasets.load_dataset()`.
+- **`scenes/` (`3.19 GB`, 3 lossless archives)**: All `2,576` untouched full-scene orthophotos for full-scene foundation-model sliding-window extraction:
+  - `scenes/us_naip_1600.tar` (`1.02 GB`, 1,600 U.S. `1.25 m` NAIP `.png` tiles · Public Domain)
+  - `scenes/global_probe_non_sa_904.tar` (`2.10 GB`, 904 non-ShareAlike international GeoTIFF `.tif` tiles across France, New Zealand, Switzerland, Netherlands, Colombia, Nepal, and Australia)
+  - `scenes/global_probe_freetown_ccbysa_72.tar` (`156 MB`, 72 Freetown `0.15 m` UAV GeoTIFF `.tif` tiles · isolated for `CC BY-SA 4.0` compliance)
+- **`metadata/` (`8.4 MB`)**:
+  - `openmaptrust_v1_claims_49786.jsonl.gz`: Full desensitized claim manifest linking `image_relpath` (matching unpacked `scenes/*.tar`), full-scene `geometry_pixel`, `focus_box`, exact `image_width` / `image_height`, GSD, 30 causes, and licenses.
+  - `openmaptrust_v1_annotations_49786.parquet`: Compact tabular annotations (`49,786 × 14`).
+  - `scene_split_manifest_2576.json`: Frozen scene-disjoint spatial splits.
+  - `openmaptrust_v1_ingest_exclusions_214.jsonl`: All `214` documented tile-boundary/ingest exclusions (`49,786 + 214 = 50,000` audited claims).
+- **`SHA256SUMS.txt`** & **`DATA_LICENSES.md`**: File integrity checksums and full per-country attribution matrix.
+
+---
+
+## Dataset Composition (`49,786` Usable Claims; `50,000` Audited)
 
 | Subset & Split | Geography & Study Regions | Imagery GSD | Usable Claims | Usable Scenes | Role |
 | :--- | :--- | :--- | ---: | ---: | :--- |
@@ -70,25 +86,6 @@ Out of `50,000` audited claim tasks across `2,583` scenes in `19` study regions,
 
 ---
 
-## Record Schema
-
-Each row in the Parquet shards exported by `scripts/export_hf_dataset.py` contains:
-
-- `task_id` (`string`): Stable globally unique claim identifier.
-- `scene_id` (`string`): Non-overlapping parent scene identifier (`2,576` usable scenes).
-- `split` (`string`): `"train"` (`29,879`), `"val"` (`5,003`), `"us_test"` (`5,011`), or `"probe_8country"` (`9,893`).
-- `country` (`string`), `city` (`string`): Country and study region identifier.
-- `gsd_m` (`float32`, nullable): Ground sample distance in meters per pixel (`0.10`, `0.15`, `0.50`, `1.25`; `null` for the 185 New Zealand scenes where per-scene GSD was unlisted upstream).
-- `queue` (`string`): One of `existing_building`, `candidate_omission`, `road_segment`, `road_junction`.
-- `verdict_code` (`string`) & `verdict_index` (`int32`): Queue-specific verification verdict and integer class index.
-- `physical_cause` (`string`, nullable): Mandatory physical failure or abstention code (30 distinct codes across geometry anomalies, absent features, proposal false alarms, and visual occlusion).
-- `certainty` (`string`): Human reviewer confidence rating (`HIGH`, `MEDIUM`, `LOW`).
-- `vector_license` (`string`) & `imagery_license` (`string`): Per-claim vector and orthophoto SPDX license tags.
-- `image` (`Image`): Co-registered RGB overhead crop centered on the claim.
-- `geometry_px_json` (`string`): Claim geometry in crop-local pixel coordinates (GeoJSON `Polygon`, `LineString`, or `Point`).
-
----
-
 ## Quickstart with `datasets` + `openmaptrust`
 
 ```python
@@ -96,7 +93,7 @@ from datasets import load_dataset
 import json, torch
 from openmaptrust import extract_claim_embedding_4d
 
-ds = load_dataset("OpenMapTrust/OpenMapTrust-v1", "global_probe_8country", split="test")
+ds = load_dataset("hityzsun/OpenMapTrust-v1", "global_probe_8country", split="test")
 sample = ds[0]
 
 # Extract parameter-free 4D claim-conditioned features from any frozen spatial grid [D, Hf, Wf]
@@ -109,6 +106,6 @@ z_claim = extract_claim_embedding_4d(
 )  # -> Tensor [4096]: [z_tgt; z_ring (12 m); z_glb; z_tgt - z_ring]
 ```
 
-## Licensing & Citation
+## Licensing & Attribution
 
-Please consult [`DATA_LICENSES.md`](DATA_LICENSES.md) for per-country orthophoto attribution and OpenStreetMap ODbL terms.
+Please consult [`DATA_LICENSES.md`](DATA_LICENSES.md) for per-country orthophoto attribution, OpenStreetMap ODbL 1.0 terms, and the `98.6%` non-ShareAlike subset (`49,081` claims across `2,504` scenes).
