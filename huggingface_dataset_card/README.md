@@ -20,6 +20,7 @@ tags:
   - map-verification
   - uncertainty-calibration
   - selective-prediction
+  - arxiv:2612.40468
 configs:
   - config_name: us_core
     data_files:
@@ -44,16 +45,16 @@ configs:
 *49,786 Audited Vector Claims · 2,576 Co-Registered Aerial &amp; UAV Scenes · 9 Countries · 30 Physical Failure Causes*
 
 <p>
+  <a href="https://arxiv.org/abs/2612.40468"><img src="https://img.shields.io/badge/arXiv-2612.40468-991B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="https://hityzsun.github.io/OpenMapTrust/"><img src="https://img.shields.io/badge/Project_Page-Live_Interactive-0F7B67?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
   <a href="https://github.com/hityzsun/OpenMapTrust"><img src="https://img.shields.io/badge/Code_%26_SDK-GitHub-1F2937?style=for-the-badge&logo=github&logoColor=white" alt="GitHub"></a>
   <a href="https://pan.baidu.com/s/1YTy_w_7m1lfzWmSsRJX2aQ?pwd=efsf"><img src="https://img.shields.io/badge/China_Mirror-Baidu_Netdisk_(efsf)-0E6E5B?style=for-the-badge" alt="Baidu Netdisk"></a>
   <img src="https://img.shields.io/badge/Claims-49%2C786-2468A2?style=for-the-badge" alt="49,786 Claims">
-  <img src="https://img.shields.io/badge/GSD-0.10--1.25_m-7250A0?style=for-the-badge" alt="0.10-1.25 m GSD">
   <img src="https://img.shields.io/badge/Non--ShareAlike-98.6%25-475569?style=for-the-badge" alt="98.6% Non-ShareAlike">
 </p>
 
 **Yuzhe Sun · Zhe Dong · Haochen Jiang · Yuchen Ma · Tianzhu Liu · Yanfeng Gu**  
-*Harbin Institute of Technology · arXiv Preprint (2026)*
+*Harbin Institute of Technology · arXiv:2612.40468 (2026)*
 
 <br/>
 
@@ -202,8 +203,9 @@ Please consult [`DATA_LICENSES.md`](DATA_LICENSES.md) for per-country orthophoto
   title         = {Maps as Claims: {OpenMapTrust} for Verifying Open Vector Maps Against Earth Observation Evidence},
   author        = {Sun, Yuzhe and Dong, Zhe and Jiang, Haochen and Ma, Yuchen and Liu, Tianzhu and Gu, Yanfeng},
   year          = {2026},
-  eprint        = {26xx.xxxxx},
+  eprint        = {2612.40468},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.CV}
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.40468}
 }
 ```

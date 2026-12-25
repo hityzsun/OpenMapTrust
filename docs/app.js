@@ -1139,9 +1139,10 @@
   author        = {Sun, Yuzhe and Dong, Zhe and Jiang, Haochen and
                    Ma, Yuchen and Liu, Tianzhu and Gu, Yanfeng},
   year          = {2026},
-  eprint        = {26xx.xxxxx},
+  eprint        = {2612.40468},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.CV}
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.40468}
 }`,
     plugin: `import torch
 from openmaptrust import register_backbone, extract_claim_embedding_4d

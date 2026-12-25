@@ -5,14 +5,14 @@
 ### Verifying Open Vector Maps Against Earth Observation Evidence
 
 *Benchmark · Frozen Spatial Probing SDK · Interactive 3D Globe & Live Map-Verification Studio*  
-**arXiv Preprint · 2026**
+**arXiv:2612.40468 · 2026**
 
 <p>
   <a href="https://hityzsun.github.io/OpenMapTrust/"><img src="https://img.shields.io/badge/Project_Page-Live_Interactive-0F7B67?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Project Page"></a>
   <a href="https://hityzsun.github.io/OpenMapTrust/#demo-studio"><img src="https://img.shields.io/badge/Live_Demo-5_Cities_%C3%97_5_FMs-1B4D5C?style=for-the-badge&logo=leaflet&logoColor=white" alt="Live Demo"></a>
+  <a href="https://arxiv.org/abs/2612.40468"><img src="https://img.shields.io/badge/arXiv-2612.40468-991B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="https://huggingface.co/datasets/hityzsun/OpenMapTrust-v1"><img src="https://img.shields.io/badge/Dataset-Hugging_Face_(3.99_GB)-2468A2?style=for-the-badge&logo=huggingface&logoColor=white" alt="Hugging Face Dataset"></a>
   <a href="https://pan.baidu.com/s/1YTy_w_7m1lfzWmSsRJX2aQ?pwd=efsf"><img src="https://img.shields.io/badge/China_Mirror-Baidu_Netdisk_(efsf)-0E6E5B?style=for-the-badge" alt="Baidu Netdisk"></a>
-  <a href="#citation"><img src="https://img.shields.io/badge/arXiv-Coming_Soon-991B1B?style=for-the-badge&logo=arxiv&logoColor=white" alt="arXiv"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/Code-MIT-475569?style=for-the-badge" alt="MIT License"></a>
 </p>
 
@@ -253,8 +253,9 @@ OpenMapTrust/
   title         = {Maps as Claims: {OpenMapTrust} for Verifying Open Vector Maps Against Earth Observation Evidence},
   author        = {Sun, Yuzhe and Dong, Zhe and Jiang, Haochen and Ma, Yuchen and Liu, Tianzhu and Gu, Yanfeng},
   year          = {2026},
-  eprint        = {26xx.xxxxx},
+  eprint        = {2612.40468},
   archivePrefix = {arXiv},
-  primaryClass  = {cs.CV}
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2612.40468}
 }
 ```
